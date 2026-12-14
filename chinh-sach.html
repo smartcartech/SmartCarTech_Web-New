@@ -34,9 +34,14 @@
         <img class="logo__img" src="assets/img/logo-smartcartech-nen-toi.webp" alt="" width="372" height="160">
       </a>
       <nav class="main-nav" aria-label="Menu chính">
-        <a class="main-nav__link" href="san-pham.html">Sản phẩm</a>
+        <div class="nav-drop" data-nav-drop="popup">
+          <button type="button" class="main-nav__link nav-drop__toggle" aria-expanded="false" aria-controls="nav-sp-menu">Sản phẩm <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-chevron-right"></use></svg></button>
+          <div class="nav-drop__panel" id="nav-sp-menu" hidden>
+            <a class="nav-drop__link" href="san-pham.html">Sản phẩm xe lập trình</a>
+            <a class="nav-drop__link" href="in-3d.html">Sản phẩm in 3D</a>
+          </div>
+        </div>
         <a class="main-nav__link" href="huong-dan.html">Hướng dẫn</a>
-        <a class="main-nav__link" href="in-3d.html">In 3D</a>
         <a class="main-nav__link" href="index.html#lien-he">Liên hệ</a>
       </nav>
       <div class="header-actions">
@@ -54,9 +59,14 @@
       </div>
     </div>
     <nav class="mobile-nav" id="mobile-nav" aria-label="Menu di động" hidden>
-      <a class="mobile-nav__link" href="san-pham.html">Sản phẩm <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-chevron-right"></use></svg></a>
+      <div class="mobile-nav__group" data-nav-drop="list">
+        <button type="button" class="mobile-nav__link mobile-nav__toggle" aria-expanded="false" aria-controls="mnav-sp-menu">Sản phẩm <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-chevron-right"></use></svg></button>
+        <div class="mobile-nav__sub" id="mnav-sp-menu" hidden>
+          <a class="mobile-nav__link mobile-nav__sublink" href="san-pham.html">Sản phẩm xe lập trình <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-chevron-right"></use></svg></a>
+          <a class="mobile-nav__link mobile-nav__sublink" href="in-3d.html">Sản phẩm in 3D <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-chevron-right"></use></svg></a>
+        </div>
+      </div>
       <a class="mobile-nav__link" href="huong-dan.html">Hướng dẫn <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-chevron-right"></use></svg></a>
-      <a class="mobile-nav__link" href="in-3d.html">Sản phẩm in 3D <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-chevron-right"></use></svg></a>
       <a class="mobile-nav__link" href="index.html#lien-he">Liên hệ <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-chevron-right"></use></svg></a>
       <a class="btn btn--primary" data-href="zalo" href="https://zalo.me/">
         <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-chat"></use></svg>

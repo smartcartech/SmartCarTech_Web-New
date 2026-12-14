@@ -578,7 +578,43 @@ button:disabled { cursor: not-allowed; }
   transition: color .2s ease;
 }
 .main-nav__link:hover { color: var(--c-accent); }
-.main-nav__link[aria-current] { color: var(--c-accent); font-weight: 600; border-bottom-color: var(--c-accent); }
+.main-nav__link:is([aria-current], .is-current) { color: var(--c-accent); font-weight: 600; border-bottom-color: var(--c-accent); }
+
+/* Mục "Sản phẩm" (máy tính): bấm vào hiện khung 2 lựa chọn, xe lập trình và in 3D */
+.nav-drop { position: relative; display: flex; align-items: center; }
+.nav-drop__toggle { gap: 6px; }
+.nav-drop__toggle .icon { width: 14px; height: 14px; transform: rotate(90deg); transition: transform .2s ease; }
+.nav-drop__toggle[aria-expanded="true"] { color: var(--c-accent); }
+.nav-drop__toggle[aria-expanded="true"] .icon { transform: rotate(-90deg); }
+.nav-drop__panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  z-index: 45;
+  min-width: 240px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transform: translateX(-50%);
+  background: var(--c-card);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-card);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6), var(--glow-card);
+}
+.nav-drop__link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: var(--r-btn);
+  font-size: 15px;
+  color: var(--c-text);
+  white-space: nowrap;
+  transition: background-color .2s ease, color .2s ease;
+}
+.nav-drop__link:hover { background: var(--accent-08); color: var(--c-accent); }
+.nav-drop__link[aria-current] { color: var(--c-accent); font-weight: 600; }
 
 .header-actions { display: flex; align-items: center; gap: 4px; }
 
@@ -637,6 +673,14 @@ button:disabled { cursor: not-allowed; }
 .mobile-nav__link[aria-current] { color: var(--c-accent); }
 .mobile-nav__link .icon { color: var(--c-muted); width: 18px; height: 18px; }
 .mobile-nav .btn { margin-top: 20px; }
+/* Mục "Sản phẩm" (điện thoại): bấm mở 2 lựa chọn ngay trong menu */
+.mobile-nav__toggle { width: 100%; text-align: left; }
+.mobile-nav__toggle .icon { transform: rotate(90deg); transition: transform .2s ease; }
+.mobile-nav__toggle[aria-expanded="true"] .icon { transform: rotate(-90deg); }
+.mobile-nav__toggle.is-current { color: var(--c-accent); }
+.mobile-nav__sub { display: flex; flex-direction: column; padding-left: 16px; }
+.mobile-nav__sublink { min-height: 52px; font-size: 16px; font-weight: 400; color: var(--c-text-2); }
+.mobile-nav__sublink[aria-current] { color: var(--c-accent); font-weight: 500; }
 
 @media (min-width: 768px) {
   .site-header__inner { padding: 0 var(--gutter); }

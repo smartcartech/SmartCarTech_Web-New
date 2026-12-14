@@ -670,6 +670,34 @@ function initMenu() {
   });
 }
 
+/* ---------- Mục "Sản phẩm" của menu: bấm vào hiện 2 lựa chọn (xe lập trình, in 3D) ----------
+   [data-nav-drop="popup"]: menu máy tính, khung nổi; bấm ra ngoài, Esc hoặc Tab ra khỏi khung thì đóng.
+   [data-nav-drop="list"]: menu điện thoại, mở ngay trong menu (ở trang sản phẩm thì mở sẵn). */
+function initNavDrops() {
+  $$('[data-nav-drop]').forEach((drop) => {
+    const btn = $('[aria-controls]', drop);
+    const panel = btn && document.getElementById(btn.getAttribute('aria-controls'));
+    if (!panel) return;
+    const isOpen = () => btn.getAttribute('aria-expanded') === 'true';
+    const set = (open) => {
+      btn.setAttribute('aria-expanded', String(open));
+      panel.hidden = !open;
+    };
+    btn.addEventListener('click', () => set(!isOpen()));
+    if (drop.dataset.navDrop !== 'popup') return;
+    panel.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+    drop.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !isOpen()) return;
+      e.stopPropagation();
+      set(false);
+      btn.focus();
+    });
+    // Tab sang chỗ khác thì đóng; bấm chuột ra ngoài khung: xem dòng dưới
+    drop.addEventListener('focusout', (e) => { if (e.relatedTarget && !drop.contains(e.relatedTarget)) set(false); });
+    document.addEventListener('click', (e) => { if (isOpen() && !drop.contains(e.target)) set(false); });
+  });
+}
+
 /* ---------- Bind site-wide data (contact info, links) ---------- */
 function bindSite(site) {
   $$('[data-site]').forEach((el) => {
@@ -726,6 +754,7 @@ function countVisit(site) {
  */
 export async function boot(pageInit) {
   initMenu();
+  initNavDrops();
   $$('[data-cart-open]').forEach((b) => b.addEventListener('click', openCart));
   updateBadge();
   window.addEventListener('cart:change', () => { updateBadge(); renderDrawer(); });

@@ -88,6 +88,7 @@ Tên miền **smartcartech.vn** đã được ghi sẵn trong: `og:image` (8 fil
 | Nút "Tải sơ đồ mạch", "Bản vẽ 3D (SolidWorks)" | `guide.circuit_download`, `guide.cad_download` — link Google Drive hoặc file trong `assets/` |
 | Code mẫu .zip (chỉ người mua tải được) | `guide.code[].zip`: tên file .zip trong thư mục Google Drive riêng tư — xem mục 5. `guide.code[].icon`: hình minh họa, VD `sensor`, `phone`, `wheels` (bỏ trống thì dùng `code`). `guide.github`: để trống thì ẩn nút GitHub |
 | Nội dung chính sách bảo hành, vận chuyển & đổi trả | Sửa trực tiếp trong `chinh-sach.html` (không nằm trong `products.json`) |
+| Menu đầu trang | Sửa trực tiếp trong cả 8 file HTML: `<nav class="main-nav">` (máy tính) và `<nav class="mobile-nav">` (điện thoại). Mục **Sản phẩm** bấm vào hiện 2 lựa chọn: *Sản phẩm xe lập trình* (`san-pham.html`) và *Sản phẩm in 3D* (`in-3d.html`). Đừng đổi tên file, địa chỉ các trang: mã QR đã in dẫn tới đó |
 | Nội dung chính sách bảo mật thông tin | Sửa trực tiếp trong `chinh-sach-bao-mat.html`. Sửa nội dung thì đổi cả ngày *Cập nhật* ở đầu trang. Thêm công cụ theo dõi (Google Analytics, Facebook Pixel…) thì phải sửa mục "Trên trình duyệt của bạn" |
 | App: tên, kết nối, link cửa hàng, mã QR | `guide.app` |
 | Ảnh chụp màn hình app (khung điện thoại nằm ngang) | `guide.app.screens` — mỗi ảnh có `label` (tên nút chuyển), `src`, `alt`. Mặc định hiện ảnh cuối cùng |
