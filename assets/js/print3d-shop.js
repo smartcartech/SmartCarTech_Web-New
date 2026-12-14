@@ -97,11 +97,19 @@ export function productCard(p, { href = productUrl(p.id), cta = p.maker ? 'Thi�
 }
 
 /* ---------- Phí ship ---------- */
-/** Nơi nhận và phí ship mỗi đơn (products.json → print3d.shipping.zones): [{ id, name, fee }]. Chưa có thì []. */
+/**
+ * Nơi nhận và phí ship mỗi đơn (products.json → print3d.shipping.zones): [{ id, name, fee, note? }]. Chưa có thì [].
+ * `note`: dòng nhỏ dưới tên trong ô chọn (VD TP. Hồ Chí Minh gồm cả Bình Dương, Bà Rịa – Vũng Tàu cũ).
+ */
 export function shipZones(p3) {
   return (p3?.shipping?.zones || [])
     .filter((z) => z && z.id && z.name && Number.isInteger(Number(z.fee)) && Number(z.fee) >= 0)
-    .map((z) => ({ id: String(z.id), name: String(z.name), fee: Number(z.fee) }));
+    .map((z) => ({
+      id: String(z.id),
+      name: String(z.name),
+      fee: Number(z.fee),
+      ...(typeof z.note === 'string' && z.note.trim() ? { note: z.note.trim() } : {}),
+    }));
 }
 
 /** "20.000 ₫"; phí 0 thì "Miễn phí". */
@@ -131,6 +139,7 @@ export function shipPicker(slot, zones, prefix, onChange) {
           <input class="ship-opt__input" type="radio" name="ship" value="${esc(z.id)}">
           <span class="ship-opt__body">
             <span class="ship-opt__name">${esc(z.name)}</span>
+            ${z.note ? `<span class="ship-opt__note">${esc(z.note)}</span>` : ''}
             <span class="ship-opt__fee">Phí ship ${shipFee(z.fee)}</span>
           </span>
         </label>`).join('')}
