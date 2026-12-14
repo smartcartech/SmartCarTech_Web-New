@@ -1,9 +1,10 @@
 /* SmartCarTech — Sản phẩm In 3D dùng chung cho trang tổng quan (in-3d.html) và trang chi tiết (san-pham-in-3d.html):
-   danh sách sản phẩm, thẻ sản phẩm, giá.
+   danh sách sản phẩm, thẻ sản phẩm, giá, phí ship.
    Dữ liệu: products.json → print3d.products, theo đúng thứ tự trong file. Sản phẩm có `maker` ("nameplate", "stand") là
    bảng tên, giá đỡ khách tự thiết kế: tên, mô tả ngắn, ảnh, giá lấy từ print3d.nameplate, print3d.stand.
+   Phí ship: print3d.shipping.zones, tính một lần mỗi đơn theo nơi nhận khách chọn.
 */
-import { esc, icon, fmtPrice } from './core.js';
+import { $, $$, esc, icon, fmtPrice } from './core.js';
 
 export const FOCUS_RE = /^\d{1,3}% \d{1,3}%$/;
 export const HEX_RE = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
@@ -94,3 +95,75 @@ export function productCard(p, { href = productUrl(p.id), cta = p.maker ? 'Thi�
       </a>
     </li>`;
 }
+
+/* ---------- Phí ship ---------- */
+/** Nơi nhận và phí ship mỗi đơn (products.json → print3d.shipping.zones): [{ id, name, fee }]. Chưa có thì []. */
+export function shipZones(p3) {
+  return (p3?.shipping?.zones || [])
+    .filter((z) => z && z.id && z.name && Number.isInteger(Number(z.fee)) && Number(z.fee) >= 0)
+    .map((z) => ({ id: String(z.id), name: String(z.name), fee: Number(z.fee) }));
+}
+
+/** "20.000 ₫"; phí 0 thì "Miễn phí". */
+export const shipFee = (fee) => (fee ? fmtPrice(fee) : 'Miễn phí');
+
+/** "TP. Hồ Chí Minh 20.000 ₫ · Tỉnh, thành khác 30.000 ₫" */
+export const shipSummary = (zones) => zones.map((z) => `${z.name} ${shipFee(z.fee)}`).join(' · ');
+
+/**
+ * Ô "Nơi nhận hàng" của form đặt hàng, vẽ vào `slot` ([data-ship]); `prefix` đặt trước id (VD "o" → o-ship-err).
+ * Trả null khi products.json chưa có phí ship (ô ẩn đi, đơn không tính ship); không thì
+ * { zone(): nơi đã chọn hay null, check(): báo lỗi khi chưa chọn, trả true khi đã chọn }. `onChange`: chạy khi khách chọn.
+ */
+export function shipPicker(slot, zones, prefix, onChange) {
+  if (!slot) return null;
+  if (!zones.length) {
+    slot.hidden = true;
+    return null;
+  }
+  const errId = `${prefix}-ship-err`;
+  slot.innerHTML = `
+    <fieldset class="field ship-field" aria-describedby="${errId}">
+      <legend class="field__label ship-field__label">Nơi nhận hàng <span class="req" aria-hidden="true">*</span></legend>
+      <div class="ship-opts">
+        ${zones.map((z) => `
+        <label class="ship-opt">
+          <input class="ship-opt__input" type="radio" name="ship" value="${esc(z.id)}">
+          <span class="ship-opt__body">
+            <span class="ship-opt__name">${esc(z.name)}</span>
+            <span class="ship-opt__fee">Phí ship ${shipFee(z.fee)}</span>
+          </span>
+        </label>`).join('')}
+      </div>
+      <span class="field__error" id="${errId}"></span>
+    </fieldset>`;
+  const radios = $$('input[name="ship"]', slot);
+  const err = $(`#${errId}`, slot);
+  const zone = () => zones.find((z) => z.id === radios.find((r) => r.checked)?.value) || null;
+  const mark = (msg) => {
+    err.textContent = msg;
+    radios.forEach((r) => r.setAttribute('aria-invalid', msg ? 'true' : 'false'));
+    return !msg;
+  };
+  slot.addEventListener('change', () => {
+    if (zone()) mark('');
+    onChange?.();
+  });
+  return { zone, check: () => mark(zone() ? '' : 'Vui lòng chọn nơi nhận để tính phí ship.') };
+}
+
+/** Dòng "Phí ship" trong tóm tắt đơn: chưa chọn nơi nhận thì nhắc chọn. */
+export const shipLine = (zone) => (zone ? shipFee(zone.fee) : 'Chọn nơi nhận bên dưới');
+
+/** Phí ship gửi cho script: { ship: { zone_id, zone, fee } }; đơn không tính ship thì {}. */
+export const shipPayload = (zone) => (zone ? { ship: { zone_id: zone.id, zone: zone.name, fee: zone.fee } } : {});
+
+/** Các dòng nơi nhận, tổng trong tin nhắn Zalo. `total`: tổng cả phí ship (0: chưa có giá, không ghi tổng). */
+export const shipLines = (zone, total) => (zone
+  ? [`Giao tới: ${zone.name} – phí ship ${shipFee(zone.fee)}`, ...(total ? [`Tổng cộng: ${fmtPrice(total)}`] : [])]
+  : []);
+
+/** Các dòng phí ship, tổng trong khung "Đã gửi đơn". */
+export const shipDetails = (zone, total) => (zone
+  ? [['Phí ship', `${shipFee(zone.fee)} (${zone.name})`], ...(total ? [['Tổng cộng', fmtPrice(total)]] : [])]
+  : []);

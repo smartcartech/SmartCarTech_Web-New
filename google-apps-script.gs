@@ -71,6 +71,7 @@ const ORDER_PLATFORMS = ['Shopee', 'Tiktok']; // Ô thả xuống "Nền tảng"
 // shop tự điền Doanh thu. Đủ Doanh thu và Chi phí thì Lợi nhuận tự tính (syncProfit_)
 const ORDER_RECEIVED_COL = 'Tiền thu người nhận';
 const ORDER_SHIP_COL = 'Phí ship (đơn web)'; // Chỉ đơn web. Admin nhập; cho manager, seller nhập thì tích ở mục Tài khoản
+const SHIP_NOTE = 'Tự ghi bằng phí ship khách trả'; // Đơn In 3D: script ghi sẵn ô Phí ship (đơn web) bằng phí theo nơi nhận
 const ORDER_REVENUE_COL = 'Doanh thu sau điều chỉnh';
 const ORDER_COST_COL = 'Chi phí'; // Đơn mới tự điền theo trang COST_SHEET (fillCosts_). Trên trang quản trị chỉ admin sửa
 const ORDER_PROFIT_COL = 'Lợi nhuận';
@@ -303,6 +304,11 @@ function receivedCell_(sh, total) {
   return colOf_(sh, ORDER_RECEIVED_COL) && Number(total) > 0 ? { [ORDER_RECEIVED_COL]: Number(total) } : {};
 }
 
+/** Đơn In 3D có nơi nhận: Phí ship (đơn web) ghi sẵn bằng phí khách trả, nếu trang có cột đó. */
+function shipCell_(sh, zone) {
+  return zone && colOf_(sh, ORDER_SHIP_COL) ? { [ORDER_SHIP_COL]: zone.fee } : {};
+}
+
 /**
  * Đơn do seller, manager lên: trang đặt hàng gửi kèm mã phiên trang quản trị của người đó (`data.seller`). Trả { name,
  * role } (name rỗng: đơn khách tự đặt) hoặc { error } là câu trả lời cho web: "seller-login" phiên đã hết hạn,
@@ -386,6 +392,8 @@ const PRINT_ROWS = { 'bang-ten': plateRow_, 'gia-do': standRow_, 'san-pham': pro
 /**
  * Mỗi đơn bảng tên, giá đỡ điện thoại, sản phẩm in sẵn hay yêu cầu in theo file là 1 dòng ở trang tính "In 3D". Cột "Trạng thái"
  * có ô thả xuống (Mới → Đã liên hệ → …) để shop theo dõi. Giá tính lại theo products.json như đơn bộ xe.
+ * Đơn đặt ngay có phí ship theo nơi nhận (shipOf_): Tiền thu người nhận = tiền hàng + phí ship, Phí ship (đơn web) ghi sẵn bằng
+ * phí khách trả (hãng ship thu shop số khác thì shop sửa), nên Doanh thu sau điều chỉnh = tiền hàng, tự tính ngay như đơn bộ xe.
  */
 function savePrint_(data) {
   const name = clean_(data.name, 100);
@@ -405,9 +413,13 @@ function savePrint_(data) {
   // Ghi dòng và ô thả xuống trong cùng một khoá: đơn khác chèn lên trên giữa chừng thì ô thả xuống vẫn vào đúng dòng
   withDocLock_(() => {
     const added = addRow_(sh, Object.assign({ 'Thời gian': new Date(), 'Mã': code, 'Họ tên': name, 'SĐT': phone }, row.cells,
-      { [PRINT_STATUS_COL]: PRINT_STATUSES[0] }, receivedCell_(sh, row.cells['Tạm tính (₫)']), sellerCells_(seller.name, pct)));
+      { [PRINT_STATUS_COL]: PRINT_STATUSES[0] }, receivedCell_(sh, row.received), shipCell_(sh, row.zone), sellerCells_(seller.name, pct)));
     orderCells_(sh, added, PRINT_STATUSES, Boolean(seller.name));
+    if (row.zone && colOf_(sh, ORDER_SHIP_COL)) {
+      sh.getRange(added, colOf_(sh, ORDER_SHIP_COL)).setNote(`${SHIP_NOTE} (${row.zone.name}). Hãng ship thu shop số khác thì sửa lại, doanh thu tự tính lại.`);
+    }
     fillCosts_(sh, added, added); // đơn đặt ngay: chi phí theo trang COST_SHEET × số lượng; in theo file: admin ghi sau
+    syncProfit_(sh, added, added); // có phí ship: doanh thu, lợi nhuận, hoa hồng tính ngay
   });
   dashStale_();
   notify_(`${row.title} #${code} – ${name}`, [`${name} – ${phone}`, ...row.email, ...sellerLines_(seller.name, pct, seller.role)].join('\n'));
@@ -464,6 +476,8 @@ function plateRow_(data) {
     if (used.size > np.max_colors) return null;
   }
 
+  const ship = shipOf_(data, cat, checks);
+  if (!ship) return null;
   const price = cat ? Number(layout.price) || 0 : Number(data.price) || 0;
   const total = printTotal_(price, qty, data, checks, Boolean(cat));
   const iconText = icons.filter((ic) => !ic.none)
@@ -477,7 +491,7 @@ function plateRow_(data) {
   ];
   // Hoa hồng theo kiểu bảng (1 tầng, 2 tầng); không đọc được products.json thì theo id web gửi
   const sold = { key: `${COMMISSION_PLATE}${layout.id || String(p.layout_id || '').replace(/[^\w-]/g, '').slice(0, 40)}`, qty };
-  return orderRow_('Đơn bảng tên', 'Bảng tên để bàn', { address, content, qty, price, total, checks, note, sold });
+  return orderRow_('Đơn bảng tên', 'Bảng tên để bàn', { address, content, qty, price, total, checks, note, sold, zone: ship.zone });
 }
 
 /** Đơn giá đỡ điện thoại in tên: tên khắc (in hoa) và màu theo products.json → print3d.stand (màu có trong stand.colors). */
@@ -498,11 +512,14 @@ function standRow_(data) {
   // stand.colors: id các màu giá đỡ in được (trong print3d.colors); không có danh sách thì màu nào cũng được
   if (cat && Array.isArray(cat.stand.colors) && !cat.stand.colors.includes(color.id)) return null;
   if (cat && Array.from(text).length > (Number(cat.stand.max_chars) || 10)) return null;
+  const ship = shipOf_(data, cat, checks);
+  if (!ship) return null;
 
   const price = cat ? Number(cat.stand.price) || 0 : Number(data.price) || 0;
   const total = printTotal_(price, qty, data, checks, Boolean(cat));
   const content = [`Tên khắc: ${text}`, `Màu: ${color.name}`];
-  return orderRow_('Đơn giá đỡ điện thoại', 'Giá đỡ điện thoại', { address, content, qty, price, total, checks, note, sold: { key: COMMISSION_STAND, qty } });
+  return orderRow_('Đơn giá đỡ điện thoại', 'Giá đỡ điện thoại',
+    { address, content, qty, price, total, checks, note, sold: { key: COMMISSION_STAND, qty }, zone: ship.zone });
 }
 
 /**
@@ -541,18 +558,48 @@ function productRow_(data) {
     if (!item.id || !item.name || picks.some((x) => !x.group.name || !x.value.name)) return null;
   }
 
+  const ship = shipOf_(data, cat, checks);
+  if (!ship) return null;
   const own = picks.find((x) => Number(x.value.price) > 0); // lựa chọn có giá riêng (combo)
   const price = cat ? Number(own ? own.value.price : item.price) || 0 : Number(data.price) || 0;
   const total = printTotal_(price, qty, data, checks, Boolean(cat));
   const kind = own ? printItemName_(item, own.value) : item.name;
   const content = picks.map((x) => `${x.group.name}: ${x.value.name}`);
   const sold = { key: `${COMMISSION_ITEM}${item.id}${own ? `:${own.value.id}` : ''}`, qty };
-  return orderRow_(`Đơn ${item.name}`, kind, { address, content, qty, price, total, checks, note, sold });
+  return orderRow_(`Đơn ${item.name}`, kind, { address, content, qty, price, total, checks, note, sold, zone: ship.zone });
 }
 
 /** Tên một lựa chọn có giá riêng của sản phẩm in sẵn, ở cột "Loại" và trang Chi Phí: "Ma cute in 3D – Combo 6 em". */
 function printItemName_(item, value) {
   return `${item.name} – ${value.name}`;
+}
+
+/**
+ * Nơi nhận và phí ship của một đơn đặt ngay (products.json → print3d.shipping.zones; tính một lần mỗi đơn, không theo số lượng).
+ * Trả { zone: { id, name, fee } }, { zone: null } khi đơn không tính ship (products.json chưa có phí ship), hoặc null khi nơi
+ * nhận web gửi không có trong products.json (VD shop vừa đổi: khách tải lại trang rồi gửi lại). Đơn gửi từ trang cũ (chưa có ô
+ * nơi nhận) vẫn lưu, cột "Kiểm tra" nhắc báo phí ship khi gọi xác nhận. Không đọc được products.json: theo tên, phí web gửi.
+ */
+function shipOf_(data, cat, checks) {
+  const sent = data.ship && typeof data.ship === 'object' ? data.ship : null;
+  const fee = sent ? Number(sent.fee) : NaN;
+  if (!cat) {
+    if (!sent) return { zone: null };
+    const name = clean_(sent.zone, 60);
+    if (!name || !Number.isInteger(fee) || fee < 0 || fee > 1000000) return null;
+    return { zone: { id: String(sent.zone_id || '').replace(/[^\w-]/g, '').slice(0, 40), name, fee } };
+  }
+  if (!cat.ship.length) return { zone: null };
+  if (!sent || !sent.zone_id) {
+    checks.push(`Khách chưa chọn nơi nhận (trang web cũ): báo phí ship ${cat.ship.map((z) => `${z.name} ${money_(z.fee)} ₫`).join(', ')} khi gọi xác nhận.`);
+    return { zone: null };
+  }
+  const zone = findById_(cat.ship, sent.zone_id);
+  if (!zone) return null;
+  if (fee !== zone.fee) {
+    checks.push(`Web gửi phí ship ${money_(Number.isFinite(fee) ? fee : 0)} ₫, phí đúng ${money_(zone.fee)} ₫ (${zone.name}): báo lại cho khách khi gọi xác nhận.`);
+  }
+  return { zone: { id: zone.id, name: zone.name, fee: zone.fee } };
 }
 
 /** Tổng tiền theo giá trong products.json; tổng web gửi khác thì ghi lời nhắc vào cột "Kiểm tra". */
@@ -566,21 +613,30 @@ function printTotal_(price, qty, data, checks, known) {
   return total;
 }
 
-/** Dòng ở trang tính "In 3D" và email báo shop cho một đơn đặt ngay (bảng tên, giá đỡ, sản phẩm in sẵn). `sold`: tính hoa hồng. */
+/**
+ * Dòng ở trang tính "In 3D" và email báo shop cho một đơn đặt ngay (bảng tên, giá đỡ, sản phẩm in sẵn). `sold`: tính hoa hồng.
+ * `zone`: nơi nhận (shipOf_): dòng "Giao tới" ở Nội dung; `received` (Tiền thu người nhận) = Tạm tính + phí ship.
+ */
 function orderRow_(title, kind, o) {
+  const zone = o.zone || null;
+  const content = [...o.content, ...(zone ? [`Giao tới: ${zone.name} – phí ship ${money_(zone.fee)} ₫`] : [])];
+  const received = o.price ? o.total + (zone ? zone.fee : 0) : 0;
   return {
     title,
     sold: o.sold,
+    zone,
+    received,
     cells: {
       'Loại': kind,
       'Địa chỉ': o.address,
-      'Nội dung': o.content.join('\n'),
+      'Nội dung': content.join('\n'),
       'Số lượng': o.qty,
       'Tạm tính (₫)': o.price ? o.total : '',
       [ORDER_CHECK_COL]: o.checks.join('\n'),
       'Ghi chú': o.note,
     },
-    email: [o.address, '', ...o.content, `Số lượng: ${o.qty}`, `Tạm tính: ${o.price ? `${money_(o.total)} ₫` : 'chưa có giá'}`,
+    email: [o.address, '', ...content, `Số lượng: ${o.qty}`, `Tạm tính: ${o.price ? `${money_(o.total)} ₫` : 'chưa có giá'}`,
+      ...(zone && o.price ? [`Tổng thu người nhận: ${money_(received)} ₫ (cả phí ship)`] : []),
       `Ghi chú: ${o.note}`, ...(o.checks.length ? ['', `Cần kiểm tra: ${o.checks.join(' ')}`] : [])],
   };
 }
@@ -1034,6 +1090,10 @@ function printCatalog_(checks) {
       },
       stand: p.stand || null,
       products: p.products || [],
+      // Nơi nhận, phí ship mỗi đơn đặt ngay (shipOf_)
+      ship: ((p.shipping && p.shipping.zones) || [])
+        .filter((z) => z && z.id && z.name && Number.isInteger(Number(z.fee)) && Number(z.fee) >= 0)
+        .map((z) => ({ id: String(z.id), name: String(z.name), fee: Number(z.fee) })),
     };
   } catch (err) {
     console.error(err);
@@ -1285,7 +1345,7 @@ function checkSetup() {
     const print = printCatalog_();
     lines.push(`✓ Đọc được bảng giá ${SITE_URL}/products.json: ${new Set(catalog_().values()).size} bộ xe, ` +
       `${print ? print.nameplate.layouts.length : 0} kiểu bảng tên, ${print && print.stand ? 1 : 0} giá đỡ điện thoại, ` +
-      `${print ? print.products.filter((x) => x && !x.maker).length : 0} sản phẩm in 3D khác.`);
+      `${print ? print.products.filter((x) => x && !x.maker).length : 0} sản phẩm in 3D khác, phí ship cho ${print ? print.ship.length : 0} nơi nhận.`);
   } catch (err) {
     const why = /external_request/.test(err.message)
       ? 'chưa cấp quyền "Kết nối với dịch vụ bên ngoài" (cách cấp: README mục 5, bước 7)'

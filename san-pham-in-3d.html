@@ -146,6 +146,7 @@
         <ul class="print-perks" role="list">
           <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-check"></use></svg><span data-perk-confirm>Shop gọi hoặc nhắn Zalo xác nhận đơn trước khi giao</span></li>
           <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-truck"></use></svg><span>Giao hàng toàn quốc</span></li>
+          <li data-perk-ship hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-cash"></use></svg><span data-perk-ship-text></span></li>
         </ul>
       </div>
     </section>
@@ -236,7 +237,9 @@
           </div>
           <div class="summary">
             <div class="summary__row" data-price-row><span>Đơn giá</span><span data-price></span></div>
-            <div class="summary__row summary__total"><span>Tạm tính</span><span class="price" data-total aria-live="polite"></span></div>
+            <div class="summary__row" data-subtotal-row hidden><span>Tiền hàng</span><span data-subtotal></span></div>
+            <div class="summary__row" data-ship-row hidden><span>Phí ship</span><span data-ship-fee></span></div>
+            <div class="summary__row summary__total"><span>Tổng cộng</span><span class="price" data-total aria-live="polite"></span></div>
           </div>
           <div class="field">
             <label class="field__label" for="p-name">Họ và tên <span class="req" aria-hidden="true">*</span></label>
@@ -253,6 +256,7 @@
             <textarea class="field__input checkout__address" id="p-address" name="address" rows="3" autocomplete="street-address" maxlength="300" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành phố" required aria-describedby="p-address-err"></textarea>
             <span class="field__error" id="p-address-err"></span>
           </div>
+          <div data-ship></div>
           <div class="field">
             <label class="field__label" for="p-note">Ghi chú (không bắt buộc)</label>
             <textarea class="field__input maker-order__note" id="p-note" name="note" rows="3" maxlength="500" placeholder="VD: Cần thêm 3 bảng cùng mẫu với các tên: …"></textarea>
@@ -324,7 +328,9 @@
           </div>
           <div class="summary">
             <div class="summary__row" data-price-row><span>Đơn giá</span><span data-price></span></div>
-            <div class="summary__row summary__total"><span>Tạm tính</span><span class="price" data-total aria-live="polite"></span></div>
+            <div class="summary__row" data-subtotal-row hidden><span>Tiền hàng</span><span data-subtotal></span></div>
+            <div class="summary__row" data-ship-row hidden><span>Phí ship</span><span data-ship-fee></span></div>
+            <div class="summary__row summary__total"><span>Tổng cộng</span><span class="price" data-total aria-live="polite"></span></div>
           </div>
           <div class="field">
             <label class="field__label" for="s-name">Họ và tên <span class="req" aria-hidden="true">*</span></label>
@@ -341,6 +347,7 @@
             <textarea class="field__input checkout__address" id="s-address" name="address" rows="3" autocomplete="street-address" maxlength="300" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành phố" required aria-describedby="s-address-err"></textarea>
             <span class="field__error" id="s-address-err"></span>
           </div>
+          <div data-ship></div>
           <div class="field">
             <label class="field__label" for="s-note">Ghi chú (không bắt buộc)</label>
             <textarea class="field__input maker-order__note" id="s-note" name="note" rows="3" maxlength="500" placeholder="VD: 2 giá màu hồng tên GIA HÂN, 1 giá màu cam tên THU THANH"></textarea>
@@ -417,7 +424,9 @@
         <div class="summary">
           <div class="summary__row"><span>Đơn giá</span><span data-order-price></span></div>
           <div class="summary__row"><span>Số lượng</span><span data-order-qty></span></div>
-          <div class="summary__row summary__total"><span>Tạm tính</span><span class="price" data-order-total></span></div>
+          <div class="summary__row" data-subtotal-row hidden><span>Tiền hàng</span><span data-order-subtotal></span></div>
+          <div class="summary__row" data-ship-row hidden><span>Phí ship</span><span data-ship-fee></span></div>
+          <div class="summary__row summary__total"><span>Tổng cộng</span><span class="price" data-order-total aria-live="polite"></span></div>
         </div>
         <div class="field">
           <label class="field__label" for="o-name">Họ và tên <span class="req" aria-hidden="true">*</span></label>
@@ -434,6 +443,7 @@
           <textarea class="field__input checkout__address" id="o-address" name="address" rows="3" autocomplete="street-address" maxlength="300" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành phố" required aria-describedby="o-address-err"></textarea>
           <span class="field__error" id="o-address-err"></span>
         </div>
+        <div data-ship></div>
         <div class="field">
           <label class="field__label" for="o-note">Ghi chú (không bắt buộc)</label>
           <textarea class="field__input order-form__note" id="o-note" name="note" rows="3" maxlength="500" placeholder="VD: Giao giờ hành chính" data-note></textarea>

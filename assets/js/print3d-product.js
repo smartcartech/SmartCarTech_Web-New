@@ -4,15 +4,19 @@
    - Lựa chọn: products.json → print3d.products[].options, mỗi nhóm chọn 1. Lựa chọn có `skip` (VD Combo 6 em) thì ẩn
      các nhóm đó; có `price` thì thay giá sản phẩm. Chưa chọn đủ thì giá hiện khoảng giá. Lựa chọn đang chọn ghi vào
      link (?sp=…&mau=…) để gửi cho người khác.
-   - Đặt hàng: chọn đủ rồi bấm Đặt hàng → khung đặt hàng (tóm tắt, tên, SĐT, địa chỉ) → script lưu vào trang tính
-     "In 3D" (google-apps-script.gs, type "in-3d", kind "san-pham"); script kiểm tra lại lựa chọn, giá theo products.json.
+   - Đặt hàng: chọn đủ rồi bấm Đặt hàng → khung đặt hàng (tóm tắt, tên, SĐT, địa chỉ, nơi nhận để tính phí ship) → script
+     lưu vào trang tính "In 3D" (google-apps-script.gs, type "in-3d", kind "san-pham"); script kiểm tra lại lựa chọn, giá,
+     phí ship theo products.json.
    - Bảng tên, giá đỡ (sản phẩm có `maker`): khách tự thiết kế ngay bên dưới và đặt hàng ở đó (print3d-makers.js).
 */
 import {
   boot, $, $$, esc, icon, fmtPrice, params, setLink, setMeta, setJsonLd, SITE_URL, openLightbox, trapFocus, toast,
   sendToShop, renderSendResult, fieldError, normalizePhone, PHONE_RE, orderCode,
 } from './core.js';
-import { printProducts, productCard, priceRange, focusOf, coverOf, HEX_RE, MAX_QTY } from './print3d-shop.js';
+import {
+  printProducts, productCard, priceRange, focusOf, coverOf, HEX_RE, MAX_QTY,
+  shipZones, shipPicker, shipSummary, shipLine, shipPayload, shipLines, shipDetails,
+} from './print3d-shop.js';
 import { initMaker } from './print3d-makers.js';
 
 const upper = (s) => s.toLocaleUpperCase('vi');
@@ -44,6 +48,10 @@ function renderHead(data, p) {
   const shopee = $('[data-shopee]');
   shopee.hidden = !p.shopee;
   if (p.shopee) setLink(shopee, p.shopee);
+  // Phí ship theo nơi nhận, như dòng "Vận chuyển" trên sàn
+  const zones = shipZones(data.print3d);
+  $('[data-perk-ship]').hidden = !zones.length;
+  $('[data-perk-ship-text]').textContent = zones.length ? `Phí ship: ${shipSummary(zones)}` : '';
 
   const path = `san-pham-in-3d.html?sp=${encodeURIComponent(p.id)}`;
   setMeta({ title: p.seo?.title || `${p.name} | SmartCarTech`, description: p.seo?.description || p.summary || '', path });
@@ -321,6 +329,8 @@ function initOrder(data, p, cart) {
   const { name, phone, address, note } = form.elements;
   let code = ''; // giữ mã cũ khi khách phải bấm gửi lại, để shop nhận ra dòng gửi trùng
   let opener = null;
+  // Nơi nhận: phí ship cộng vào tổng đơn (null khi products.json chưa có phí ship)
+  const ship = shipPicker($('[data-ship]', form), shipZones(data.print3d), 'o', () => fillTotals());
 
   const checks = {
     name: () => fieldError(name, name.value.trim() ? '' : 'Vui lòng nhập họ và tên.'),
@@ -329,10 +339,28 @@ function initOrder(data, p, cart) {
   };
   [name, phone, address].forEach((el) => el.addEventListener('blur', () => el.value && checks[el.name]()));
 
-  function fill() {
-    const picks = cart.picks();
+  /** Tiền của đơn: tiền hàng, phí ship theo nơi nhận (0 khi chưa chọn), tổng. Chưa có giá thì tổng là "Liên hệ". */
+  function money() {
     const price = cart.unitPrice();
     const qty = cart.qty();
+    const zone = ship?.zone() || null;
+    const goods = price * qty;
+    return { price, qty, zone, goods, total: price ? goods + (zone?.fee || 0) : 0 };
+  }
+
+  function fillTotals() {
+    const m = money();
+    $('[data-order-price]', form).textContent = fmtPrice(m.price);
+    $('[data-order-qty]', form).textContent = String(m.qty);
+    $('[data-order-subtotal]', form).textContent = fmtPrice(m.goods);
+    $('[data-subtotal-row]', form).hidden = !ship;
+    $('[data-ship-row]', form).hidden = !ship;
+    if (ship) $('[data-ship-fee]', form).textContent = shipLine(m.zone);
+    $('[data-order-total]', form).textContent = fmtPrice(m.total);
+  }
+
+  function fill() {
+    const picks = cart.picks();
     const img = cart.image();
     // Gợi ý của lựa chọn (VD combo: ghi 6 em đã chọn vào ô ghi chú; mẫu không có móc khóa)
     const hints = picks.map(({ v }) => v.hint).filter(Boolean);
@@ -343,9 +371,7 @@ function initOrder(data, p, cart) {
         ${picks.length ? `<p class="order-item__opts">${picks.map(({ g, v }) => `${esc(g.name)}: ${esc(v.name)}`).join(' · ')}</p>` : ''}
         ${hints.map((h) => `<p class="order-item__hint">${icon('info')}<span>${esc(h)}</span></p>`).join('')}
       </div>`;
-    $('[data-order-price]', form).textContent = fmtPrice(price);
-    $('[data-order-qty]', form).textContent = String(qty);
-    $('[data-order-total]', form).textContent = fmtPrice(price * qty);
+    fillTotals();
   }
 
   function open(from) {
@@ -383,15 +409,14 @@ function initOrder(data, p, cart) {
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const ok = [checks.name(), checks.phone(), checks.address()];
+    const ok = [checks.name(), checks.phone(), checks.address(), ship ? ship.check() : true];
     if (ok.includes(false)) {
       form.querySelector('[aria-invalid="true"]')?.focus();
       return;
     }
     if (!code) code = orderCode('IN');
     const picks = cart.picks();
-    const price = cart.unitPrice();
-    const qty = cart.qty();
+    const { price, qty, zone, goods, total } = money();
     const order = {
       name: name.value.trim(),
       phone: normalizePhone(phone.value),
@@ -417,13 +442,15 @@ function initOrder(data, p, cart) {
         },
         qty,
         price,
-        total: price * qty,
+        total: goods, // tiền hàng; phí ship gửi riêng, script cộng vào Tiền thu người nhận
+        ...shipPayload(zone),
         created_at: new Date().toISOString(),
       },
       message: [
         `ĐƠN ${upper(p.name)} – SMARTCARTECH – #${code}`,
         ...picks.map(({ g, v }) => `${g.name}: ${v.name}`),
-        `Số lượng: ${qty}${price ? ` × ${fmtPrice(price)} = ${fmtPrice(price * qty)}` : ''}`,
+        `Số lượng: ${qty}${price ? ` × ${fmtPrice(price)} = ${fmtPrice(goods)}` : ''}`,
+        ...shipLines(zone, price ? total : 0),
         '----------------',
         `Người nhận: ${order.name}`,
         `SĐT: ${order.phone}`,
@@ -447,7 +474,8 @@ function initOrder(data, p, cart) {
         ['Sản phẩm', p.name],
         ...picks.map(({ g, v }) => [g.name, v.name]),
         ['Số lượng', String(qty)],
-        ['Tạm tính', fmtPrice(price * qty)],
+        [zone ? 'Tiền hàng' : 'Tạm tính', fmtPrice(goods)],
+        ...shipDetails(zone, price ? total : 0),
         ['Người nhận', order.name],
         ['Địa chỉ', order.address],
         ['Ghi chú', order.note],

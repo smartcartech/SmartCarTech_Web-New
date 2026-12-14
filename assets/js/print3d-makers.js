@@ -8,7 +8,9 @@
 import {
   $, $$, esc, fmtPrice, sendToShop, renderSendResult, fieldError, normalizePhone, PHONE_RE, orderCode,
 } from './core.js';
-import { HEX_RE, MAX_QTY } from './print3d-shop.js';
+import {
+  HEX_RE, MAX_QTY, shipZones, shipPicker, shipLine, shipPayload, shipLines, shipDetails,
+} from './print3d-shop.js';
 
 // Chữ in được: chữ cái (có dấu tiếng Việt), số và dấu câu thường dùng — font in không có emoji, ký hiệu lạ.
 // Giống PLATE_TEXT_RE trong google-apps-script.gs
@@ -171,6 +173,8 @@ function bindOrder(section, data, opts) {
   const { name, phone, address, note } = form.elements;
   let qty = 1;
   let code = ''; // giữ mã cũ khi khách phải bấm gửi lại, để shop nhận ra dòng gửi trùng
+  // Nơi nhận: phí ship cộng vào tổng đơn (null khi products.json chưa có phí ship). Id theo ô Họ tên: p-…, s-…
+  const ship = shipPicker($('[data-ship]', form), shipZones(data.print3d), name.id.split('-')[0], () => renderTotals());
 
   const checks = {
     name: () => fieldError(name, name.value.trim() ? '' : 'Vui lòng nhập họ và tên.'),
@@ -179,12 +183,24 @@ function bindOrder(section, data, opts) {
   };
   [name, phone, address].forEach((el) => el.addEventListener('blur', () => el.value && checks[el.name]()));
 
+  /** Tiền của đơn: tiền hàng, phí ship theo nơi nhận (0 khi chưa chọn), tổng. Giá 0 (chưa có giá): tổng là "Liên hệ". */
+  function money() {
+    const price = opts.unitPrice();
+    const zone = ship?.zone() || null;
+    const goods = price * qty;
+    return { price, zone, goods, total: price ? goods + (zone?.fee || 0) : 0 };
+  }
+
   // Giá 0 (chưa có giá): chỉ hiện "Liên hệ", shop báo giá khi gọi xác nhận
   function renderTotals() {
-    const price = opts.unitPrice();
+    const { price, zone, goods, total } = money();
     $('[data-price-row]', form).hidden = !price;
     $('[data-price]', form).textContent = fmtPrice(price);
-    $('[data-total]', form).textContent = fmtPrice(price * qty);
+    $('[data-subtotal-row]', form).hidden = !ship || !price;
+    $('[data-subtotal]', form).textContent = fmtPrice(goods);
+    $('[data-ship-row]', form).hidden = !ship;
+    if (ship) $('[data-ship-fee]', form).textContent = shipLine(zone);
+    $('[data-total]', form).textContent = fmtPrice(total);
     $('[data-qty-val]', form).textContent = qty;
     $('[data-qty="-1"]', form).disabled = qty <= 1;
     $('[data-qty="1"]', form).disabled = qty >= MAX_QTY;
@@ -200,14 +216,14 @@ function bindOrder(section, data, opts) {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const problem = opts.validate();
-    const contact = [checks.name(), checks.phone(), checks.address()];
+    const contact = [checks.name(), checks.phone(), checks.address(), ship ? ship.check() : true];
     if (problem || contact.includes(false)) {
       (problem || form.querySelector('[aria-invalid="true"]'))?.focus();
       return;
     }
     if (!code) code = orderCode('IN');
     const design = opts.design();
-    const price = opts.unitPrice();
+    const { price, zone, goods, total } = money();
     const order = {
       name: name.value.trim(),
       phone: normalizePhone(phone.value),
@@ -227,13 +243,15 @@ function bindOrder(section, data, opts) {
         ...design.payload,
         qty,
         price,
-        total: price * qty,
+        total: goods, // tiền hàng; phí ship gửi riêng, script cộng vào Tiền thu người nhận
+        ...shipPayload(zone),
         created_at: new Date().toISOString(),
       },
       message: [
         `ĐƠN ${upper(opts.product)} – SMARTCARTECH – #${code}`,
         ...design.lines,
-        `Số lượng: ${qty}${price ? ` × ${fmtPrice(price)} = ${fmtPrice(price * qty)}` : ''}`,
+        `Số lượng: ${qty}${price ? ` × ${fmtPrice(price)} = ${fmtPrice(goods)}` : ''}`,
+        ...shipLines(zone, total),
         '----------------',
         `Người nhận: ${order.name}`,
         `SĐT: ${order.phone}`,
@@ -257,6 +275,8 @@ function bindOrder(section, data, opts) {
       details: [
         ...design.details,
         ['Số lượng', String(qty)],
+        ...(price ? [[zone ? 'Tiền hàng' : 'Tạm tính', fmtPrice(goods)]] : []),
+        ...shipDetails(zone, total),
         ['Người nhận', order.name],
         ['Địa chỉ', order.address],
         ['Ghi chú', order.note],

@@ -7,7 +7,7 @@
     "youtube: dán mã video (phần sau v= trong link), VD: \"dQw4w9WgXcQ\".",
     "Chữ trong [NGOẶC VUÔNG] là chỗ trống cần điền nội dung thật.",
     "shopee: 2 bộ khung của cùng một dòng dùng chung 1 link (khách chọn phân loại trên Shopee).",
-    "print3d: nội dung trang In 3D (in-3d.html) và trang chi tiết (san-pham-in-3d.html?sp=id). print3d.products: các sản phẩm, thứ tự hiện trên trang In 3D. Giá để 0 thì web hiện 'Liên hệ'. Font phải có trên Google Fonts, có dấu tiếng Việt. Màu, icon dùng id trong print3d.colors, print3d.nameplate.icons — xem README mục 3."
+    "print3d: nội dung trang In 3D (in-3d.html) và trang chi tiết (san-pham-in-3d.html?sp=id). print3d.products: các sản phẩm, thứ tự hiện trên trang In 3D. Giá để 0 thì web hiện 'Liên hệ'. Font phải có trên Google Fonts, có dấu tiếng Việt. Màu, icon dùng id trong print3d.colors, print3d.nameplate.icons — xem README mục 3. print3d.shipping.zones: nơi nhận và phí ship mỗi đơn In 3D (đồng); đổi phí thì sửa cả câu hỏi phí ship trong print3d.faq, câu cuối của faq (trang chủ) và chinh-sach.html."
   ],
 
   "site": {
@@ -295,7 +295,7 @@
     { "q": "Nên chọn SC Tech Pro hay SC Tech?", "a": "Xem bảng so sánh chi tiết ở trang Sản phẩm, hoặc nhắn Zalo để được tư vấn theo nhu cầu của bạn." },
     { "q": "Mua bộ chỉ có khung thì cần mua thêm gì?", "a": "Chọn “Bộ đầy đủ linh kiện” ở trang Sản phẩm để biết những linh kiện còn thiếu." },
     { "q": "Pin có kèm theo bộ không, sạc bằng gì?", "a": "“Bộ đầy đủ linh kiện” đã có đủ pin và bộ sạc đi kèm.\n• SC Tech Pro: được tích hợp mạch sạc cân bằng trên xe, chỉ cần cắm sạc bằng cục sạc đi kèm.\n• SC Tech: tháo pin và gắn vào bộ sạc pin đi kèm." },
-    { "q": "Phí vận chuyển, thời gian giao hàng và bảo hành thế nào?", "a": "Miễn phí vận chuyển toàn quốc cho tất cả sản phẩm, giao từ 2 đến 3 ngày tùy vào khu vực của bạn. Bảo hành 1 đổi 1 trong vòng 7 ngày." }
+    { "q": "Phí vận chuyển, thời gian giao hàng và bảo hành thế nào?", "a": "Bộ xe được miễn phí vận chuyển toàn quốc, giao từ 2 đến 3 ngày tùy vào khu vực của bạn. Bảo hành 1 đổi 1 trong vòng 7 ngày. Sản phẩm in 3D tính phí ship 20.000 ₫ khi giao trong TP. Hồ Chí Minh, 30.000 ₫ khi giao tỉnh, thành khác." }
   ],
 
   "print3d": {
@@ -811,11 +811,17 @@
         "seo": { "title": "Đồ chơi clicker cute in 3D – bấm tách tách, phối mũ và thân | SmartCarTech", "description": "Clicker cute in 3D: nhấn mũ kêu tách, thả tay tự bật lên. 6 mẫu mũ (xương rồng, dâu tây, chùm nho…), 2 kiểu thân, có sẵn móc khóa. Giao toàn quốc." }
       }
     ],
+    "shipping": {
+      "zones": [
+        { "id": "hcm", "name": "TP. Hồ Chí Minh", "fee": 20000 },
+        { "id": "tinh-khac", "name": "Tỉnh, thành khác", "fee": 30000 }
+      ]
+    },
     "steps": [
       { "icon": "chat", "title": "Đặt trên web", "text": "Chọn sản phẩm, màu, mẫu rồi đặt hàng. Bảng tên, giá đỡ thì tạo mẫu ngay trên web; món khác thì gửi mô tả, file 3D." },
       { "icon": "image", "title": "Shop xác nhận", "text": "Shop gọi hoặc nhắn Zalo chốt đơn, giá và ngày giao. Món in tên, in theo file: shop gửi ảnh xem trước để bạn duyệt." },
       { "icon": "wrench", "title": "In và kiểm tra", "text": "In từng sản phẩm, kiểm tra kỹ trước khi đóng gói." },
-      { "icon": "truck", "title": "Giao toàn quốc", "text": "Đóng gói cẩn thận, giao tận nơi trên toàn quốc." }
+      { "icon": "truck", "title": "Giao toàn quốc", "text": "Đóng gói cẩn thận, giao tận nơi trên toàn quốc. Phí ship 20.000 ₫ trong TP. Hồ Chí Minh, 30.000 ₫ tỉnh, thành khác." }
     ],
     "faq": [
       { "q": "Tôi có được xem thiết kế trước khi in không?", "a": "Có. Sau khi nhận đơn, shop gửi ảnh xem trước qua Zalo. Bạn kiểm tra chính tả, icon và màu, shop chỉ in khi bạn đã đồng ý." },
@@ -828,6 +834,7 @@
       { "q": "Chưa có file 3D thì có in được không?", "a": "Gửi ảnh, kích thước và mô tả món cần in qua form “In theo file của bạn” hoặc qua Zalo. Shop xem rồi tư vấn cách làm." },
       { "q": "Sản phẩm làm bằng gì, để ở đâu được?", "a": "Sản phẩm in bằng nhựa PLA, hợp dùng trong nhà. Tránh để nơi nắng gắt hoặc trong ô tô vì nhựa có thể mềm, cong khi quá nóng." },
       { "q": "Bao lâu thì nhận được hàng?", "a": "Shop báo ngày giao khi gọi xác nhận đơn, tùy số lượng và độ phức tạp của sản phẩm. Hàng được giao toàn quốc." },
+      { "q": "Phí ship bao nhiêu?", "a": "Phí ship tính theo đơn: 20.000 ₫ khi giao trong TP. Hồ Chí Minh, 30.000 ₫ khi giao tỉnh, thành khác. Bạn chọn nơi nhận khi đặt hàng, phí ship được cộng vào tổng đơn." },
       { "q": "File và ảnh tôi gửi có bị chia sẻ không?", "a": "Không. File và ảnh bạn gửi chỉ dùng để báo giá và in đơn của bạn." }
     ]
   }
