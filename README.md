@@ -61,7 +61,7 @@ Cách làm với từng loại hosting:
 - **Hosting cPanel:** chỉ upload các file trong danh sách "Tải lên" vào `public_html`.
 - **Netlify:** chép các file trong danh sách "Tải lên" sang một thư mục riêng, rồi kéo thả thư mục đó vào app.netlify.com/drop. Đừng kéo thả cả thư mục dự án.
 
-Tên miền **smartcartech.vn** đã được ghi sẵn trong: `og:image` (8 file HTML), `og:url` + `canonical` (index.html, in-3d.html, chinh-sach.html, chinh-sach-bao-mat.html; san-pham-in-3d.html có `og:url`), `SITE_URL` (assets/js/core.js và google-apps-script.gs: script đọc giá ở `SITE_URL/products.json`), `robots.txt` và `sitemap.xml`. Nếu đổi tên miền, sửa hết các chỗ này.
+Tên miền **smartcartech.vn** đã được ghi sẵn trong: `og:image` (8 file HTML), `og:url` + `canonical` (index.html, in-3d.html, chinh-sach.html, chinh-sach-bao-mat.html), `SITE_URL` (assets/js/core.js và google-apps-script.gs: script đọc giá ở `SITE_URL/products.json`), `robots.txt` và `sitemap.xml`. Nếu đổi tên miền, sửa hết các chỗ này.
 
 - Web phải chạy ở **gốc tên miền** (`https://smartcartech.vn/index.html`), không đặt trong thư mục con.
 - Bật **HTTPS** trên hosting và chuyển hướng `www.smartcartech.vn` → `smartcartech.vn` cho thống nhất.
