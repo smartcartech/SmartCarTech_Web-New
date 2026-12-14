@@ -7,7 +7,7 @@
     "youtube: dán mã video (phần sau v= trong link), VD: \"dQw4w9WgXcQ\".",
     "Chữ trong [NGOẶC VUÔNG] là chỗ trống cần điền nội dung thật.",
     "shopee: 2 bộ khung của cùng một dòng dùng chung 1 link (khách chọn phân loại trên Shopee).",
-    "print3d: nội dung trang In 3D (in-3d.html). Giá để 0 thì web hiện 'Liên hệ'. Font phải có trên Google Fonts, có dấu tiếng Việt. Màu, icon dùng id trong print3d.colors, print3d.nameplate.icons — xem README mục 3."
+    "print3d: nội dung trang In 3D (in-3d.html) và trang chi tiết (san-pham-in-3d.html?sp=id). print3d.products: các sản phẩm, thứ tự hiện trên trang In 3D. Giá để 0 thì web hiện 'Liên hệ'. Font phải có trên Google Fonts, có dấu tiếng Việt. Màu, icon dùng id trong print3d.colors, print3d.nameplate.icons — xem README mục 3."
   ],
 
   "site": {
@@ -300,8 +300,8 @@
 
   "print3d": {
     "seo": {
-      "title": "In 3D theo yêu cầu – Bảng tên để bàn, giá đỡ điện thoại in tên | SmartCarTech",
-      "description": "Tự tạo bảng tên để bàn và giá đỡ điện thoại in tên riêng: chọn chữ, icon, màu và xem trước ngay trên web. Nhận in 3D theo file bạn gửi. Giao hàng toàn quốc."
+      "title": "In 3D – Đồ chơi clicker, quà Noel, bảng tên, giá đỡ in tên | SmartCarTech",
+      "description": "Sản phẩm in 3D tại shop: cây thông Noel clicker, ma cute, tuần lộc mũi đỏ, móc khóa bánh bao, heo mắt lòi, clicker cute; bảng tên, giá đỡ điện thoại in tên theo yêu cầu. Nhận in theo file. Giao toàn quốc."
     },
     "colors": [
       { "id": "trang", "name": "Trắng", "hex": "#F4F4F1" },
@@ -347,9 +347,16 @@
       ],
       "default": { "layout": "1-tang", "font": "bo-tron", "icon_before": "tiktok", "icon_after": "no", "body": "hong", "text": "trang" },
       "media": [
+        { "src": "assets/img/in-3d/bang-ten-bo-suu-tap.webp", "src_small": "assets/img/in-3d/bang-ten-bo-suu-tap-640.webp", "thumb": "assets/img/in-3d/bang-ten-bo-suu-tap-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Ba bảng tên mini in 3D: chữ SmartCarTech kèm số điện thoại, icon TikTok, Facebook" },
         { "src": "assets/img/in-3d/bang-ten-hong-va-den.webp", "src_small": "assets/img/in-3d/bang-ten-hong-va-den-640.webp", "thumb": "assets/img/in-3d/bang-ten-hong-va-den-thumb.webp", "width": 1080, "height": 1918, "focus": "50% 68%", "alt": "Hai bảng tên Thủy Phương in 3D màu hồng và màu đen trên tay, icon TikTok ở đầu và nơ ở cuối" },
         { "video": "assets/video/in-3d/bang-ten.mp4", "poster": "assets/video/in-3d/bang-ten-poster.webp", "duration": "0:07", "focus": "50% 58%", "alt": "Video quay thực tế hai bảng tên in 3D" },
-        { "src": "assets/img/in-3d/bang-ten-hong.webp", "src_small": "assets/img/in-3d/bang-ten-hong-640.webp", "thumb": "assets/img/in-3d/bang-ten-hong-thumb.webp", "width": 1080, "height": 1918, "focus": "50% 68%", "alt": "Bảng tên Thủy Phương màu hồng, chữ trắng nổi, icon TikTok và nơ, cầm trên tay" }
+        { "src": "assets/img/in-3d/bang-ten-hong.webp", "src_small": "assets/img/in-3d/bang-ten-hong-640.webp", "thumb": "assets/img/in-3d/bang-ten-hong-thumb.webp", "width": 1080, "height": 1918, "focus": "50% 68%", "alt": "Bảng tên Thủy Phương màu hồng, chữ trắng nổi, icon TikTok và nơ, cầm trên tay" },
+        { "src": "assets/img/in-3d/bang-ten-2-tang-xanh-la.webp", "src_small": "assets/img/in-3d/bang-ten-2-tang-xanh-la-640.webp", "thumb": "assets/img/in-3d/bang-ten-2-tang-xanh-la-thumb.webp", "width": 1080, "height": 1919, "focus": "50% 55%", "alt": "Bảng tên 2 tầng màu xanh lá chữ trắng: tên shop và số điện thoại" },
+        { "src": "assets/img/in-3d/bang-ten-den-icon.webp", "src_small": "assets/img/in-3d/bang-ten-den-icon-640.webp", "thumb": "assets/img/in-3d/bang-ten-den-icon-thumb.webp", "width": 1080, "height": 1569, "focus": "50% 58%", "alt": "Bảng tên 1 tầng màu đen, icon TikTok trước tên và Facebook sau tên" },
+        { "src": "assets/img/in-3d/bang-ten-hong-1-tang.webp", "src_small": "assets/img/in-3d/bang-ten-hong-1-tang-640.webp", "thumb": "assets/img/in-3d/bang-ten-hong-1-tang-thumb.webp", "width": 1080, "height": 1919, "focus": "58% 46%", "alt": "Bảng tên 1 tầng màu hồng, chữ trắng" },
+        { "src": "assets/img/in-3d/bang-ten-hong-trai-tim.webp", "src_small": "assets/img/in-3d/bang-ten-hong-trai-tim-640.webp", "thumb": "assets/img/in-3d/bang-ten-hong-trai-tim-thumb.webp", "width": 1080, "height": 1919, "focus": "50% 55%", "alt": "Bảng tên màu hồng chữ trắng, icon trái tim hai bên" },
+        { "src": "assets/img/in-3d/bang-ten-ba-bang.webp", "src_small": "assets/img/in-3d/bang-ten-ba-bang-640.webp", "thumb": "assets/img/in-3d/bang-ten-ba-bang-thumb.webp", "width": 1080, "height": 1920, "focus": "50% 45%", "alt": "Ba bảng tên xếp chồng: xanh lá, đen và hồng" },
+        { "video": "assets/video/in-3d/bang-ten-qua-trinh.mp4", "poster": "assets/video/in-3d/bang-ten-qua-trinh-poster.webp", "duration": "0:33", "width": 720, "height": 1280, "focus": "50% 50%", "alt": "Video in bảng tên trên máy in 3D, cận cảnh chữ nổi và đóng gói", "sound": true }
       ]
     },
     "stand": {
@@ -357,8 +364,9 @@
       "summary": "Gập gọn, khắc tên riêng của bạn",
       "note": "Hình trên chỉ để bạn hình dung. Sau khi nhận đơn, shop gửi ảnh xem trước qua Zalo để bạn duyệt rồi mới in.",
       "max_chars": 11,
-      "price": 29000,
+      "price": 25000,
       "color": "xanh-da-troi",
+      "colors": ["den", "do", "hong", "cam", "vang", "xanh-la", "xanh-da-troi"],
       "media": [
         { "src": "assets/img/in-3d/gia-do-ba-mau.webp", "src_small": "assets/img/in-3d/gia-do-ba-mau-640.webp", "thumb": "assets/img/in-3d/gia-do-ba-mau-thumb.webp", "width": 1080, "height": 1413, "focus": "50% 60%", "alt": "Ba giá đỡ điện thoại đang gập màu hồng, cam và xanh, khắc tên Gia Hân, Thu Thanh, Sơn Phan" },
         { "video": "assets/video/in-3d/gia-do-dien-thoai.mp4", "poster": "assets/video/in-3d/gia-do-dien-thoai-poster.webp", "duration": "0:08", "focus": "50% 55%", "alt": "Video giá đỡ điện thoại: in trên máy in 3D, mở giá đỡ và dựng điện thoại" },
@@ -367,7 +375,14 @@
         { "src": "assets/img/in-3d/gia-do-dung-dien-thoai.webp", "src_small": "assets/img/in-3d/gia-do-dung-dien-thoai-640.webp", "thumb": "assets/img/in-3d/gia-do-dung-dien-thoai-thumb.webp", "width": 1080, "height": 1918, "focus": "50% 85%", "alt": "Điện thoại dựng đứng trên giá đỡ màu xanh, nhìn từ phía trước" },
         { "src": "assets/img/in-3d/gia-do-dien-thoai-nghieng.webp", "src_small": "assets/img/in-3d/gia-do-dien-thoai-nghieng-640.webp", "thumb": "assets/img/in-3d/gia-do-dien-thoai-nghieng-thumb.webp", "width": 1080, "height": 1918, "focus": "50% 85%", "alt": "Điện thoại tựa nghiêng trên giá đỡ màu xanh, nhìn từ bên cạnh" },
         { "src": "assets/img/in-3d/gia-do-ba-mau-dien-thoai.webp", "src_small": "assets/img/in-3d/gia-do-ba-mau-dien-thoai-640.webp", "thumb": "assets/img/in-3d/gia-do-ba-mau-dien-thoai-thumb.webp", "width": 1080, "height": 1918, "focus": "50% 100%", "alt": "Ba giá đỡ ba màu trên bàn, điện thoại dựng trên giá màu xanh" },
-        { "src": "assets/img/in-3d/gia-do-gap-canh-dien-thoai.webp", "src_small": "assets/img/in-3d/gia-do-gap-canh-dien-thoai-640.webp", "thumb": "assets/img/in-3d/gia-do-gap-canh-dien-thoai-thumb.webp", "width": 1080, "height": 1918, "focus": "50% 100%", "alt": "Giá đỡ màu xanh đang gập đặt cạnh điện thoại để so kích thước" }
+        { "src": "assets/img/in-3d/gia-do-gap-canh-dien-thoai.webp", "src_small": "assets/img/in-3d/gia-do-gap-canh-dien-thoai-640.webp", "thumb": "assets/img/in-3d/gia-do-gap-canh-dien-thoai-thumb.webp", "width": 1080, "height": 1918, "focus": "50% 100%", "alt": "Giá đỡ màu xanh đang gập đặt cạnh điện thoại để so kích thước" },
+        { "src": "assets/img/in-3d/gia-do-xanh-la-mo.webp", "src_small": "assets/img/in-3d/gia-do-xanh-la-mo-640.webp", "thumb": "assets/img/in-3d/gia-do-xanh-la-mo-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Giá đỡ màu xanh lá đang mở, khắc tên Tấn Dũng" },
+        { "src": "assets/img/in-3d/gia-do-den-mo.webp", "src_small": "assets/img/in-3d/gia-do-den-mo-640.webp", "thumb": "assets/img/in-3d/gia-do-den-mo-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Giá đỡ màu đen đang mở, khắc tên An.Nh" },
+        { "src": "assets/img/in-3d/gia-do-do.webp", "src_small": "assets/img/in-3d/gia-do-do-640.webp", "thumb": "assets/img/in-3d/gia-do-do-thumb.webp", "width": 1080, "height": 1440, "focus": "50% 68%", "alt": "Giá đỡ màu đỏ đang mở, khắc tên CK Vương" },
+        { "src": "assets/img/in-3d/gia-do-hong.webp", "src_small": "assets/img/in-3d/gia-do-hong-640.webp", "thumb": "assets/img/in-3d/gia-do-hong-thumb.webp", "width": 1080, "height": 1440, "focus": "50% 68%", "alt": "Giá đỡ màu hồng đang mở, khắc tên VK Hiền" },
+        { "src": "assets/img/in-3d/gia-do-vang.webp", "src_small": "assets/img/in-3d/gia-do-vang-640.webp", "thumb": "assets/img/in-3d/gia-do-vang-thumb.webp", "width": 1080, "height": 1919, "focus": "50% 76%", "alt": "Giá đỡ màu vàng trên bàn" },
+        { "src": "assets/img/in-3d/gia-do-xep-chong.webp", "src_small": "assets/img/in-3d/gia-do-xep-chong-640.webp", "thumb": "assets/img/in-3d/gia-do-xep-chong-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Ba giá đỡ màu xanh lá xếp chồng, điện thoại dựng trên một giá" },
+        { "src": "assets/img/in-3d/gia-do-cam-tay.webp", "src_small": "assets/img/in-3d/gia-do-cam-tay-640.webp", "thumb": "assets/img/in-3d/gia-do-cam-tay-thumb.webp", "width": 1080, "height": 1080, "focus": "45% 50%", "alt": "Giá đỡ màu xanh lá gập gọn kẹp giữa hai ngón tay" }
       ]
     },
     "custom": {
@@ -382,9 +397,423 @@
       ],
       "materials": ["PLA", "PETG"]
     },
+    "products": [
+      {
+        "id": "gia-do-dien-thoai",
+        "maker": "stand",
+        "badge": "In tên theo yêu cầu",
+        "intro": "Giá đỡ điện thoại in 3D, khắc tên riêng của bạn trên thân giá. Gập lại thành một thanh nhỏ gọn, mở ra là dựng được điện thoại.",
+        "details": [
+          {
+            "title": "Đặc điểm",
+            "items": [
+              "Tên khắc ở mặt bên, chữ in hoa, tối đa 11 ký tự (tính cả dấu cách).",
+              "Gập gọn, dễ mang theo trong balo, túi xách, túi quần áo.",
+              "Mỗi giá đỡ in một màu: đen, đỏ, hồng, cam, vàng, xanh lá hoặc xanh da trời."
+            ]
+          },
+          {
+            "title": "Dùng để",
+            "items": [
+              "Dựng điện thoại xem phim, gọi video, học online, test tool…",
+              "Làm quà có tên riêng cho bạn bè, đồng nghiệp, học sinh."
+            ]
+          }
+        ],
+        "specs": [
+          { "label": "Chất liệu", "value": "Nhựa in 3D" },
+          { "label": "Tên khắc", "value": "Chữ in hoa, tối đa 11 ký tự" },
+          { "label": "Màu", "value": "7 màu, mỗi giá đỡ một màu" }
+        ],
+        "seo": { "title": "Giá đỡ điện thoại in tên theo yêu cầu, gập gọn | SmartCarTech", "description": "Giá đỡ điện thoại in 3D khắc tên riêng của bạn, gập gọn mang theo balo. 7 màu, xem trước tên khắc ngay trên web. Giao hàng toàn quốc." }
+      },
+      {
+        "id": "cay-thong-noel-clicker",
+        "name": "Cây thông Noel clicker",
+        "summary": "Nhấn đỉnh cây kêu “tách”, 6 màu, bản ngôi sao hoặc móc khóa",
+        "badge": "Noel",
+        "price": 35000,
+        "shopee": "",
+        "media": [
+          { "src": "assets/img/in-3d/cay-thong/bo-suu-tap.webp", "src_small": "assets/img/in-3d/cay-thong/bo-suu-tap-640.webp", "thumb": "assets/img/in-3d/cay-thong/bo-suu-tap-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Sáu cây thông Noel clicker in 3D đủ màu, bản ngôi sao và bản móc khóa" },
+          { "video": "assets/video/in-3d/cay-thong-bam.mp4", "poster": "assets/video/in-3d/cay-thong-bam-poster.webp", "duration": "0:16", "width": 720, "height": 1280, "focus": "50% 50%", "alt": "Video nhấn đỉnh cây thông clicker nghe tiếng tách", "sound": true },
+          { "src": "assets/img/in-3d/cay-thong/sau-mau.webp", "src_small": "assets/img/in-3d/cay-thong/sau-mau-640.webp", "thumb": "assets/img/in-3d/cay-thong/sau-mau-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 60%", "alt": "Sáu cây thông clicker sáu màu xếp trên bàn" },
+          { "src": "assets/img/in-3d/cay-thong/xep-hang.webp", "src_small": "assets/img/in-3d/cay-thong/xep-hang-640.webp", "thumb": "assets/img/in-3d/cay-thong/xep-hang-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 62%", "alt": "Hàng cây thông clicker nhiều màu trên bàn" },
+          { "src": "assets/img/in-3d/cay-thong/cam-tay.webp", "src_small": "assets/img/in-3d/cay-thong/cam-tay-640.webp", "thumb": "assets/img/in-3d/cay-thong/cam-tay-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Cây thông clicker màu xanh lá có ngôi sao, đặt trong lòng bàn tay" },
+          { "src": "assets/img/in-3d/cay-thong/ngoi-sao.webp", "src_small": "assets/img/in-3d/cay-thong/ngoi-sao-640.webp", "thumb": "assets/img/in-3d/cay-thong/ngoi-sao-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Bản ngôi sao: ngôi sao vàng trên đỉnh cây để trưng bàn" },
+          { "src": "assets/img/in-3d/cay-thong/moc-khoa.webp", "src_small": "assets/img/in-3d/cay-thong/moc-khoa-640.webp", "thumb": "assets/img/in-3d/cay-thong/moc-khoa-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Bản móc khóa: khoen và xích móc khóa trên đỉnh cây" },
+          { "video": "assets/video/in-3d/cay-thong-ca-nha.mp4", "poster": "assets/video/in-3d/cay-thong-ca-nha-poster.webp", "duration": "0:13", "width": 720, "height": 1280, "focus": "50% 50%", "alt": "Video cả nhà cây thông clicker nhiều màu trên bàn", "sound": true }
+        ],
+        "options": [
+          {
+            "id": "mau", "name": "Màu",
+            "values": [
+              { "id": "xanh-la-dam", "name": "Xanh lá đậm", "hex": "#2F9E52", "image": { "src": "assets/img/in-3d/cay-thong/xanh-la-dam.webp", "src_small": "assets/img/in-3d/cay-thong/xanh-la-dam-640.webp", "thumb": "assets/img/in-3d/cay-thong/xanh-la-dam-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Cây thông clicker màu xanh lá đậm, bản ngôi sao", "caption": "Màu xanh lá đậm" } },
+              { "id": "xanh-la-da-quang", "name": "Xanh lá dạ quang", "hex": "#86E04B", "image": { "src": "assets/img/in-3d/cay-thong/xanh-la-da-quang.webp", "src_small": "assets/img/in-3d/cay-thong/xanh-la-da-quang-640.webp", "thumb": "assets/img/in-3d/cay-thong/xanh-la-da-quang-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Cây thông clicker màu xanh lá dạ quang, bản ngôi sao", "caption": "Màu xanh lá dạ quang" } },
+              { "id": "xanh-bac-ha", "name": "Xanh bạc hà", "hex": "#4FC3E8", "image": { "src": "assets/img/in-3d/cay-thong/xanh-bac-ha.webp", "src_small": "assets/img/in-3d/cay-thong/xanh-bac-ha-640.webp", "thumb": "assets/img/in-3d/cay-thong/xanh-bac-ha-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Cây thông clicker màu xanh bạc hà, bản ngôi sao", "caption": "Màu xanh bạc hà" } },
+              { "id": "xanh-la-nhat", "name": "Xanh lá nhạt", "hex": "#A8E2A0", "image": { "src": "assets/img/in-3d/cay-thong/xanh-la-nhat.webp", "src_small": "assets/img/in-3d/cay-thong/xanh-la-nhat-640.webp", "thumb": "assets/img/in-3d/cay-thong/xanh-la-nhat-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Cây thông clicker màu xanh lá nhạt, bản móc khóa", "caption": "Màu xanh lá nhạt (ảnh bản móc khóa)" } },
+              { "id": "xanh-phi-thuy", "name": "Xanh phỉ thúy", "hex": "#95E2CC", "image": { "src": "assets/img/in-3d/cay-thong/xanh-phi-thuy.webp", "src_small": "assets/img/in-3d/cay-thong/xanh-phi-thuy-640.webp", "thumb": "assets/img/in-3d/cay-thong/xanh-phi-thuy-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Cây thông clicker màu xanh phỉ thúy, bản móc khóa", "caption": "Màu xanh phỉ thúy (ảnh bản móc khóa)" } },
+              { "id": "hong", "name": "Hồng", "hex": "#F07EB8", "image": { "src": "assets/img/in-3d/cay-thong/hong.webp", "src_small": "assets/img/in-3d/cay-thong/hong-640.webp", "thumb": "assets/img/in-3d/cay-thong/hong-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Cây thông clicker màu hồng, bản ngôi sao", "caption": "Màu hồng" } }
+            ]
+          },
+          {
+            "id": "kieu", "name": "Kiểu",
+            "values": [
+              { "id": "ngoi-sao", "name": "Ngôi sao", "hint": "Ngôi sao vàng trên đỉnh, để trưng bàn.", "image": { "src": "assets/img/in-3d/cay-thong/ngoi-sao.webp", "src_small": "assets/img/in-3d/cay-thong/ngoi-sao-640.webp", "thumb": "assets/img/in-3d/cay-thong/ngoi-sao-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Bản ngôi sao: ngôi sao vàng trên đỉnh cây để trưng bàn", "caption": "Bản ngôi sao" } },
+              { "id": "moc-khoa", "name": "Móc khóa", "hint": "Có khoen móc khóa để treo balo, chìa khóa, túi xách.", "image": { "src": "assets/img/in-3d/cay-thong/moc-khoa.webp", "src_small": "assets/img/in-3d/cay-thong/moc-khoa-640.webp", "thumb": "assets/img/in-3d/cay-thong/moc-khoa-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Bản móc khóa: khoen và xích móc khóa trên đỉnh cây", "caption": "Bản móc khóa" } }
+            ]
+          }
+        ],
+        "intro": "Cây thông Noel mini dáng tròn mập, nhiều tầng lá, điểm quả châu nhiều màu. Nhấn vào đỉnh cây là nghe một tiếng “tách”, nhấn liên tục thì tách tách nghe rất vui tai. Vừa là đồ chơi cầm tay để xả stress, vừa là món trang trí Giáng Sinh xinh xắn cho góc bàn.",
+        "details": [
+          {
+            "title": "Điểm nổi bật",
+            "items": [
+              "Nhấn là kêu: mỗi lần nhấn đỉnh cây là một tiếng “tách”, bấm bao nhiêu lần cũng được.",
+              "Nhỏ gọn, nằm vừa trong lòng bàn tay.",
+              "6 màu: xanh lá đậm, xanh lá dạ quang, xanh bạc hà, xanh lá nhạt, xanh phỉ thúy, hồng.",
+              "2 kiểu: có ngôi sao vàng trên đỉnh để trưng bàn, hoặc có khoen móc khóa để treo balo, chìa khóa, túi xách.",
+              "In 3D tại shop, từng chiếc một."
+            ]
+          },
+          {
+            "title": "Hợp để",
+            "items": [
+              "Làm quà Giáng Sinh cho bạn bè, đồng nghiệp, học sinh.",
+              "Trang trí bàn làm việc, bàn học, kệ sách mùa Noel.",
+              "Cầm bấm lúc học bài, làm việc, thay cho thói quen bấm bút.",
+              "Treo balo, chìa khóa, túi xách (kiểu móc khóa)."
+            ]
+          }
+        ],
+        "specs": [
+          { "label": "Chất liệu", "value": "Nhựa in 3D" },
+          { "label": "Kích thước", "value": "Cao 7 cm, rộng 5 cm" },
+          { "label": "Đế", "value": "Màu đồng" }
+        ],
+        "seo": { "title": "Cây thông Noel clicker in 3D nhấn kêu tách tách – quà Giáng Sinh | SmartCarTech", "description": "Cây thông Noel mini in 3D, nhấn đỉnh cây kêu tách tách vui tai. 6 màu, bản ngôi sao để bàn hoặc móc khóa. Quà Giáng Sinh xinh xắn, giao toàn quốc." }
+      },
+      {
+        "id": "ma-cute",
+        "name": "Ma cute in 3D",
+        "summary": "9 mẫu biểu cảm, 9 màu, có sẵn móc khóa",
+        "badge": "Combo 6 em",
+        "price": 25000,
+        "shopee": "",
+        "media": [
+          { "src": "assets/img/in-3d/ma-cute/9-mau.webp", "src_small": "assets/img/in-3d/ma-cute/9-mau-640.webp", "thumb": "assets/img/in-3d/ma-cute/9-mau-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Bộ sưu tập 9 mẫu ma cute in 3D nhiều màu" },
+          { "video": "assets/video/in-3d/ma-cute.mp4", "poster": "assets/video/in-3d/ma-cute-poster.webp", "duration": "0:21", "width": 720, "height": 1280, "focus": "50% 50%", "alt": "Video các mẫu ma cute in 3D", "sound": true },
+          { "src": "assets/img/in-3d/ma-cute/combo-6.webp", "src_small": "assets/img/in-3d/ma-cute/combo-6-640.webp", "thumb": "assets/img/in-3d/ma-cute/combo-6-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Combo 6 em ma cute in 3D, ảnh minh họa" },
+          { "src": "assets/img/in-3d/ma-cute/quang-khan.webp", "src_small": "assets/img/in-3d/ma-cute/quang-khan-640.webp", "thumb": "assets/img/in-3d/ma-cute/quang-khan-thumb.webp", "width": 1080, "height": 1919, "focus": "50% 45%", "alt": "Ba em ma cute móc khóa: hải tặc màu đen, mũ len màu trắng, quàng khăn màu hồng" },
+          { "src": "assets/img/in-3d/ma-cute/mau-hong.webp", "src_small": "assets/img/in-3d/ma-cute/mau-hong-640.webp", "thumb": "assets/img/in-3d/ma-cute/mau-hong-thumb.webp", "width": 941, "height": 1672, "focus": "50% 70%", "alt": "Nhóm ma cute màu hồng nhiều mẫu trên bàn" },
+          { "src": "assets/img/in-3d/ma-cute/hai-tac-va-quang-khan.webp", "src_small": "assets/img/in-3d/ma-cute/hai-tac-va-quang-khan-640.webp", "thumb": "assets/img/in-3d/ma-cute/hai-tac-va-quang-khan-thumb.webp", "width": 1080, "height": 1440, "focus": "50% 72%", "alt": "Ma hải tặc và ma quàng khăn màu hồng" }
+        ],
+        "options": [
+          {
+            "id": "kieu", "name": "Mẫu",
+            "values": [
+              { "id": "mot-sach", "name": "Ma mọt sách", "hint": "Đeo kính, chăm chú đọc sách.", "image": { "src": "assets/img/in-3d/ma-cute/mot-sach.webp", "src_small": "assets/img/in-3d/ma-cute/mot-sach-640.webp", "thumb": "assets/img/in-3d/ma-cute/mot-sach-thumb.webp", "width": 941, "height": 1672, "focus": "50% 68%", "alt": "Ma mọt sách màu hồng: đeo kính, đọc sách", "caption": "Ma mọt sách (ảnh màu hồng)" } },
+              { "id": "game-thu", "name": "Ma game thủ", "hint": "Đeo tai nghe, cầm tay cầm chơi game.", "image": { "src": "assets/img/in-3d/ma-cute/game-thu.webp", "src_small": "assets/img/in-3d/ma-cute/game-thu-640.webp", "thumb": "assets/img/in-3d/ma-cute/game-thu-thumb.webp", "width": 941, "height": 1672, "focus": "50% 70%", "alt": "Ma game thủ màu hồng: đeo tai nghe, cầm tay cầm chơi game", "caption": "Ma game thủ (ảnh màu hồng)" } },
+              { "id": "nhiep-anh", "name": "Ma nhiếp ảnh", "hint": "Cầm máy ảnh trước ngực.", "image": { "src": "assets/img/in-3d/ma-cute/nhiep-anh.webp", "src_small": "assets/img/in-3d/ma-cute/nhiep-anh-640.webp", "thumb": "assets/img/in-3d/ma-cute/nhiep-anh-thumb.webp", "width": 941, "height": 1672, "focus": "45% 76%", "alt": "Ma nhiếp ảnh màu hồng: cầm máy ảnh trước ngực", "caption": "Ma nhiếp ảnh (ảnh màu hồng)" } },
+              { "id": "selfie", "name": "Ma selfie", "hint": "Cầm điện thoại, tạo dáng chữ V.", "image": { "src": "assets/img/in-3d/ma-cute/selfie.webp", "src_small": "assets/img/in-3d/ma-cute/selfie-640.webp", "thumb": "assets/img/in-3d/ma-cute/selfie-thumb.webp", "width": 941, "height": 1671, "focus": "50% 70%", "alt": "Ma selfie màu hồng: cầm điện thoại, tạo dáng chữ V", "caption": "Ma selfie (ảnh màu hồng)" } },
+              { "id": "mu-len", "name": "Ma đội mũ len", "hint": "Cầm ly nước, phong cách ấm áp.", "image": { "src": "assets/img/in-3d/ma-cute/mu-len.webp", "src_small": "assets/img/in-3d/ma-cute/mu-len-640.webp", "thumb": "assets/img/in-3d/ma-cute/mu-len-thumb.webp", "width": 941, "height": 1672, "focus": "50% 66%", "alt": "Ma đội mũ len màu hồng, cầm ly nước", "caption": "Ma đội mũ len (ảnh màu hồng)" } },
+              { "id": "dieu-da", "name": "Ma điệu đà", "hint": "Đeo kính, mang túi và cầm ly nước.", "image": { "src": "assets/img/in-3d/ma-cute/dieu-da.webp", "src_small": "assets/img/in-3d/ma-cute/dieu-da-640.webp", "thumb": "assets/img/in-3d/ma-cute/dieu-da-thumb.webp", "width": 941, "height": 1672, "focus": "50% 68%", "alt": "Ma điệu đà màu hồng: đeo kính, mang túi, cầm ly nước", "caption": "Ma điệu đà (ảnh màu hồng)" } },
+              { "id": "tinh-nghich", "name": "Ma tinh nghịch", "hint": "Dang hai tay, lè lưỡi vui nhộn.", "image": { "src": "assets/img/in-3d/ma-cute/tinh-nghich.webp", "src_small": "assets/img/in-3d/ma-cute/tinh-nghich-640.webp", "thumb": "assets/img/in-3d/ma-cute/tinh-nghich-thumb.webp", "width": 941, "height": 1671, "focus": "55% 68%", "alt": "Ma tinh nghịch màu hồng: dang hai tay, lè lưỡi", "caption": "Ma tinh nghịch (ảnh màu hồng)" } },
+              { "id": "hai-tac", "name": "Ma hải tặc", "hint": "Đội khăn đầu lâu, cầm kiếm cong.", "image": { "src": "assets/img/in-3d/ma-cute/hai-tac.webp", "src_small": "assets/img/in-3d/ma-cute/hai-tac-640.webp", "thumb": "assets/img/in-3d/ma-cute/hai-tac-thumb.webp", "width": 1080, "height": 1919, "focus": "50% 62%", "alt": "Ma hải tặc màu đen: khăn đầu lâu, kiếm cong", "caption": "Ma hải tặc (ảnh màu đen)" } },
+              { "id": "quang-khan", "name": "Ma quàng khăn", "hint": "Quàng khăn len dài, mắt cười.", "image": { "src": "assets/img/in-3d/ma-cute/quang-khan.webp", "src_small": "assets/img/in-3d/ma-cute/quang-khan-640.webp", "thumb": "assets/img/in-3d/ma-cute/quang-khan-thumb.webp", "width": 1080, "height": 1919, "focus": "50% 45%", "alt": "Ma quàng khăn màu hồng (bên phải), cạnh ma hải tặc và ma mũ len", "caption": "Ma quàng khăn: em màu hồng bên phải" } },
+              { "id": "combo-6", "name": "Combo 6 em", "price": 125000, "skip": ["mau"], "hint": "Ghi vào ô ghi chú khi đặt hàng 6 em bạn chọn (mẫu và màu, mỗi em một màu cũng được). Không ghi chú thì shop giao 6 em bất kỳ.", "image": { "src": "assets/img/in-3d/ma-cute/combo-6.webp", "src_small": "assets/img/in-3d/ma-cute/combo-6-640.webp", "thumb": "assets/img/in-3d/ma-cute/combo-6-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Combo 6 em ma cute in 3D, ảnh minh họa", "caption": "Combo 6 em (ảnh minh họa)" } }
+            ]
+          },
+          {
+            "id": "mau", "name": "Màu",
+            "values": [
+              { "id": "trang", "name": "Trắng", "hex": "#F2F2EE", "image": { "src": "assets/img/in-3d/ma-cute/mau-trang.webp", "src_small": "assets/img/in-3d/ma-cute/mau-trang-640.webp", "thumb": "assets/img/in-3d/ma-cute/mau-trang-thumb.webp", "width": 1080, "height": 1919, "focus": "50% 62%", "alt": "Nhóm ma cute màu trắng", "caption": "Màu trắng" } },
+              { "id": "hong", "name": "Hồng", "hex": "#F4A2CB", "image": { "src": "assets/img/in-3d/ma-cute/mau-hong.webp", "src_small": "assets/img/in-3d/ma-cute/mau-hong-640.webp", "thumb": "assets/img/in-3d/ma-cute/mau-hong-thumb.webp", "width": 941, "height": 1672, "focus": "50% 70%", "alt": "Nhóm ma cute màu hồng", "caption": "Màu hồng" } },
+              { "id": "xanh-phi-thuy", "name": "Xanh phỉ thúy", "hex": "#9EE3CF", "image": { "src": "assets/img/in-3d/ma-cute/mau-xanh-phi-thuy.webp", "src_small": "assets/img/in-3d/ma-cute/mau-xanh-phi-thuy-640.webp", "thumb": "assets/img/in-3d/ma-cute/mau-xanh-phi-thuy-thumb.webp", "width": 1080, "height": 1919, "focus": "50% 70%", "alt": "Nhóm ma cute màu xanh phỉ thúy", "caption": "Màu xanh phỉ thúy" } },
+              { "id": "xanh-la-neon", "name": "Xanh lá neon", "hex": "#47E03A", "image": { "src": "assets/img/in-3d/ma-cute/mau-xanh-la-neon.webp", "src_small": "assets/img/in-3d/ma-cute/mau-xanh-la-neon-640.webp", "thumb": "assets/img/in-3d/ma-cute/mau-xanh-la-neon-thumb.webp", "width": 941, "height": 1672, "focus": "50% 70%", "alt": "Nhóm ma cute màu xanh lá neon", "caption": "Màu xanh lá neon" } },
+              { "id": "xanh-duong", "name": "Xanh dương", "hex": "#2F96E2", "image": { "src": "assets/img/in-3d/ma-cute/mau-xanh-duong.webp", "src_small": "assets/img/in-3d/ma-cute/mau-xanh-duong-640.webp", "thumb": "assets/img/in-3d/ma-cute/mau-xanh-duong-thumb.webp", "width": 941, "height": 1672, "focus": "50% 70%", "alt": "Nhóm ma cute màu xanh dương", "caption": "Màu xanh dương" } },
+              { "id": "vang", "name": "Vàng", "hex": "#FFD733", "image": { "src": "assets/img/in-3d/ma-cute/mau-vang.webp", "src_small": "assets/img/in-3d/ma-cute/mau-vang-640.webp", "thumb": "assets/img/in-3d/ma-cute/mau-vang-thumb.webp", "width": 941, "height": 1672, "focus": "50% 70%", "alt": "Nhóm ma cute màu vàng", "caption": "Màu vàng" } },
+              { "id": "da", "name": "Da", "hex": "#F5C8A3", "image": { "src": "assets/img/in-3d/ma-cute/mau-da.webp", "src_small": "assets/img/in-3d/ma-cute/mau-da-640.webp", "thumb": "assets/img/in-3d/ma-cute/mau-da-thumb.webp", "width": 941, "height": 1672, "focus": "50% 70%", "alt": "Nhóm ma cute màu da", "caption": "Màu da" } },
+              { "id": "tim", "name": "Tím", "hex": "#B49BEA", "image": { "src": "assets/img/in-3d/ma-cute/mau-tim.webp", "src_small": "assets/img/in-3d/ma-cute/mau-tim-640.webp", "thumb": "assets/img/in-3d/ma-cute/mau-tim-thumb.webp", "width": 941, "height": 1672, "focus": "50% 70%", "alt": "Nhóm ma cute màu tím", "caption": "Màu tím" } },
+              { "id": "den", "name": "Đen", "hex": "#26262A", "image": { "src": "assets/img/in-3d/ma-cute/hai-tac.webp", "src_small": "assets/img/in-3d/ma-cute/hai-tac-640.webp", "thumb": "assets/img/in-3d/ma-cute/hai-tac-thumb.webp", "width": 1080, "height": 1919, "focus": "50% 62%", "alt": "Ma hải tặc màu đen", "caption": "Màu đen" } }
+            ]
+          }
+        ],
+        "intro": "Một chút tinh nghịch cho góc học tập và làm việc! Những chú ma với biểu cảm đáng yêu, đi kèm phụ kiện theo từng mẫu, giúp chiếc bàn của bạn thêm sinh động. Thích đọc sách, chơi game hay chụp ảnh? Chọn ngay một bé ma hợp sở thích của mình nhé!",
+        "details": [
+          {
+            "title": "Điểm nổi bật",
+            "items": [
+              "Tạo hình bằng công nghệ in 3D.",
+              "Nhiều kiểu dáng, biểu cảm và màu sắc để lựa chọn.",
+              "Các chi tiết như kính, sách, tai nghe, máy ảnh… được tạo hình theo từng mẫu.",
+              "Có khoen trên đỉnh đầu, gắn sẵn phụ kiện móc khóa.",
+              "Dễ phối thành một nhóm ma nhiều màu để trang trí hoặc sưu tầm."
+            ]
+          },
+          {
+            "title": "Các mẫu ma",
+            "items": [
+              "Ma mọt sách: đeo kính, chăm chú đọc sách.",
+              "Ma game thủ: đeo tai nghe, cầm tay cầm chơi game.",
+              "Ma nhiếp ảnh: cầm máy ảnh trước ngực.",
+              "Ma selfie: cầm điện thoại, tạo dáng chữ V.",
+              "Ma đội mũ len: cầm ly nước, phong cách ấm áp.",
+              "Ma điệu đà: đeo kính, mang túi và cầm ly nước.",
+              "Ma tinh nghịch: dang hai tay, lè lưỡi vui nhộn.",
+              "Ma hải tặc: đội khăn đầu lâu, cầm kiếm cong, phong cách phiêu lưu tinh nghịch.",
+              "Ma quàng khăn: quàng khăn len dài, mắt cười đáng yêu, mang cảm giác ấm áp của mùa đông."
+            ]
+          },
+          {
+            "title": "Combo 6 em",
+            "items": [
+              "Ghi vào ô ghi chú khi đặt hàng (hoặc nhắn shop) 6 em bạn chọn, có thể chọn 6 em màu khác nhau.",
+              "Không ghi chú thì shop giao 6 em bất kỳ."
+            ]
+          },
+          {
+            "title": "Gợi ý sử dụng",
+            "items": [
+              "Trang trí bàn học, bàn làm việc, kệ sách hoặc góc gaming.",
+              "Làm quà tặng bạn bè, người yêu, đồng nghiệp.",
+              "Trang trí Halloween hoặc sưu tầm quanh năm.",
+              "Móc khóa, móc treo balo hoặc túi xách."
+            ]
+          }
+        ],
+        "specs": [
+          { "label": "Chất liệu", "value": "Nhựa in 3D" },
+          { "label": "Màu", "value": "Trắng, hồng, xanh phỉ thúy, xanh lá neon, xanh dương, vàng, da, tím, đen" },
+          { "label": "Phụ kiện", "value": "Khoen trên đầu, gắn sẵn móc khóa" }
+        ],
+        "seo": { "title": "Ma cute in 3D – 9 mẫu biểu cảm, 9 màu, combo 6 em | SmartCarTech", "description": "Ma cute in 3D nhỏ xinh: mọt sách, game thủ, nhiếp ảnh, selfie, hải tặc… 9 màu, có sẵn móc khóa. Combo 6 em tự chọn mẫu. Giao hàng toàn quốc." }
+      },
+      {
+        "id": "bang-ten-de-ban",
+        "maker": "nameplate",
+        "badge": "In tên theo yêu cầu",
+        "intro": "Bảng tên in 3D chữ nổi, có icon. Mỗi bảng in riêng theo chữ bạn chọn: tên người, tên shop, tên kênh, số điện thoại…",
+        "details": [
+          {
+            "title": "Đặc điểm",
+            "items": [
+              "Chữ nổi 3D in theo yêu cầu, thêm icon trước và sau tên.",
+              "Bảng dài hay ngắn theo số chữ, dài nhất khoảng 25 cm.",
+              "In tối đa 4 màu trên một bảng."
+            ]
+          },
+          {
+            "title": "Dùng để",
+            "items": [
+              "Đặt bàn làm việc, bàn livestream, quầy thu ngân, góc học tập.",
+              "Làm quà sinh nhật, quà 20/11, quà cho đồng nghiệp, thầy cô…"
+            ]
+          }
+        ],
+        "specs": [
+          { "label": "Kiểu", "value": "1 tầng (tối đa 19 ký tự) hoặc 2 tầng (tối đa 24 ký tự)" },
+          { "label": "Chiều dài", "value": "Theo số chữ, dài nhất khoảng 25 cm" },
+          { "label": "Màu", "value": "Tối đa 4 màu trên một bảng" },
+          { "label": "Chất liệu", "value": "Nhựa in 3D" }
+        ],
+        "seo": { "title": "Bảng tên mini để bàn in 3D theo yêu cầu – chữ nổi, có icon | SmartCarTech", "description": "Tự tạo bảng tên để bàn in 3D: chọn chữ, kiểu chữ, icon TikTok, Facebook, YouTube và màu, xem trước ngay trên web. 1 hoặc 2 tầng, giao hàng toàn quốc." }
+      },
+      {
+        "id": "tuan-loc-mui-do",
+        "name": "Tuần lộc mũi đỏ mini",
+        "summary": "Vân đan nổi như len, nhỏ gọn trong lòng bàn tay",
+        "badge": "Noel",
+        "price": 35000,
+        "shopee": "",
+        "media": [
+          { "src": "assets/img/in-3d/tuan-loc/bia.webp", "src_small": "assets/img/in-3d/tuan-loc/bia-640.webp", "thumb": "assets/img/in-3d/tuan-loc/bia-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Tuần lộc mũi đỏ mini in 3D: thân màu kem, gạc đen, mũi đỏ" },
+          { "video": "assets/video/in-3d/tuan-loc.mp4", "poster": "assets/video/in-3d/tuan-loc-poster.webp", "duration": "0:08", "width": 720, "height": 1280, "focus": "50% 50%", "alt": "Video tuần lộc mũi đỏ mini trên bàn và trong lòng bàn tay", "sound": true },
+          { "src": "assets/img/in-3d/tuan-loc/can-canh.webp", "src_small": "assets/img/in-3d/tuan-loc/can-canh-640.webp", "thumb": "assets/img/in-3d/tuan-loc/can-canh-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Cận cảnh tuần lộc: gạc đen, mũi đỏ, vân đan nổi" },
+          { "src": "assets/img/in-3d/tuan-loc/nho-xinh.webp", "src_small": "assets/img/in-3d/tuan-loc/nho-xinh-640.webp", "thumb": "assets/img/in-3d/tuan-loc/nho-xinh-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Tuần lộc đặt trên bàn và cầm trên tay, ảnh chụp thực tế" },
+          { "src": "assets/img/in-3d/tuan-loc/qua-noel.webp", "src_small": "assets/img/in-3d/tuan-loc/qua-noel-640.webp", "thumb": "assets/img/in-3d/tuan-loc/qua-noel-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Tuần lộc mũi đỏ làm quà Noel" },
+          { "src": "assets/img/in-3d/tuan-loc/tren-ban.webp", "src_small": "assets/img/in-3d/tuan-loc/tren-ban-640.webp", "thumb": "assets/img/in-3d/tuan-loc/tren-ban-thumb.webp", "width": 1080, "height": 1919, "focus": "50% 46%", "alt": "Tuần lộc mũi đỏ trên bàn" },
+          { "src": "assets/img/in-3d/tuan-loc/ca-dan.webp", "src_small": "assets/img/in-3d/tuan-loc/ca-dan-640.webp", "thumb": "assets/img/in-3d/tuan-loc/ca-dan-thumb.webp", "width": 1080, "height": 1918, "focus": "50% 52%", "alt": "Bốn chú tuần lộc mũi đỏ trên bàn" },
+          { "src": "assets/img/in-3d/tuan-loc/ca-dan-2.webp", "src_small": "assets/img/in-3d/tuan-loc/ca-dan-2-640.webp", "thumb": "assets/img/in-3d/tuan-loc/ca-dan-2-thumb.webp", "width": 1080, "height": 1918, "focus": "45% 55%", "alt": "Đàn tuần lộc mũi đỏ cạnh bảng tên SmartCarTech" },
+          { "src": "assets/img/in-3d/tuan-loc/cam-tay.webp", "src_small": "assets/img/in-3d/tuan-loc/cam-tay-640.webp", "thumb": "assets/img/in-3d/tuan-loc/cam-tay-thumb.webp", "width": 1080, "height": 1918, "focus": "50% 55%", "alt": "Tuần lộc mũi đỏ cầm trên tay để thấy kích thước" },
+          { "video": "assets/video/in-3d/tuan-loc-time-lapse.mp4", "poster": "assets/video/in-3d/tuan-loc-time-lapse-poster.webp", "duration": "0:11", "width": 1280, "height": 720, "focus": "50% 50%", "alt": "Video tua nhanh: máy in 3D in các chú tuần lộc" }
+        ],
+        "intro": "Bé tuần lộc mũi đỏ có thân màu kem, đôi gạc đen và chiếc mũi tròn đỏ nổi bật. Vân đan nổi trên bề mặt in 3D mô phỏng họa tiết len, nhìn rõ khi ngắm gần.",
+        "details": [
+          {
+            "title": "Điểm nổi bật",
+            "items": [
+              "Thân màu kem, đôi gạc đen, mũi tròn đỏ nổi bật.",
+              "Vân đan nổi mô phỏng họa tiết len, nhìn rõ khi ngắm gần.",
+              "Dáng ngồi mini, nhỏ gọn trong lòng bàn tay."
+            ]
+          },
+          {
+            "title": "Hợp để",
+            "items": [
+              "Trang trí Noel trên bàn làm việc, kệ sách hoặc cạnh cây thông.",
+              "Quà Giáng sinh nhỏ xinh cho bạn bè, đồng nghiệp hoặc người thích sưu tầm mô hình."
+            ]
+          }
+        ],
+        "specs": [
+          { "label": "Chất liệu", "value": "Nhựa in 3D" },
+          { "label": "Màu", "value": "Thân kem, gạc đen, mũi đỏ" }
+        ],
+        "seo": { "title": "Tuần lộc mũi đỏ mini in 3D – trang trí Noel để bàn | SmartCarTech", "description": "Mô hình tuần lộc mũi đỏ mini in 3D, vân đan nổi như len, nhỏ gọn trong lòng bàn tay. Trang trí Noel, quà Giáng Sinh xinh xắn. Giao hàng toàn quốc." }
+      },
+      {
+        "id": "banh-bao-clicker",
+        "name": "Móc khóa bánh bao clicker",
+        "summary": "Bấm tách tách vui tay, khoen kim loại, 5 màu",
+        "price": 25000,
+        "shopee": "",
+        "media": [
+          { "src": "assets/img/in-3d/banh-bao/bia.webp", "src_small": "assets/img/in-3d/banh-bao/bia-640.webp", "thumb": "assets/img/in-3d/banh-bao/bia-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Móc khóa bánh bao clicker in 3D đủ 5 màu" },
+          { "video": "assets/video/in-3d/banh-bao-bam.mp4", "poster": "assets/video/in-3d/banh-bao-bam-poster.webp", "duration": "0:10", "width": 720, "height": 1280, "focus": "50% 50%", "alt": "Video bấm bánh bao clicker màu đỏ nghe tiếng tách", "sound": true },
+          { "src": "assets/img/in-3d/banh-bao/cach-bam.webp", "src_small": "assets/img/in-3d/banh-bao/cach-bam-640.webp", "thumb": "assets/img/in-3d/banh-bao/cach-bam-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Cách bấm: nhấn mặt bánh xuống, thả tay bánh tự bật lên" },
+          { "src": "assets/img/in-3d/banh-bao/can-canh.webp", "src_small": "assets/img/in-3d/banh-bao/can-canh-640.webp", "thumb": "assets/img/in-3d/banh-bao/can-canh-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Cận cảnh bánh bao: mặt cười, xửng hấp mini, khoen kim loại" },
+          { "src": "assets/img/in-3d/banh-bao/qua-tang.webp", "src_small": "assets/img/in-3d/banh-bao/qua-tang-640.webp", "thumb": "assets/img/in-3d/banh-bao/qua-tang-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Móc khóa bánh bao làm quà nhỏ" },
+          { "video": "assets/video/in-3d/banh-bao.mp4", "poster": "assets/video/in-3d/banh-bao-poster.webp", "duration": "0:22", "width": 720, "height": 1280, "focus": "50% 50%", "alt": "Video năm màu móc khóa bánh bao clicker", "sound": true }
+        ],
+        "options": [
+          {
+            "id": "mau", "name": "Màu",
+            "values": [
+              { "id": "hong", "name": "Hồng", "hex": "#F29AC6", "image": { "src": "assets/img/in-3d/banh-bao/hong.webp", "src_small": "assets/img/in-3d/banh-bao/hong-640.webp", "thumb": "assets/img/in-3d/banh-bao/hong-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Móc khóa bánh bao clicker màu hồng", "caption": "Màu hồng" } },
+              { "id": "vang", "name": "Vàng", "hex": "#E6E25A", "image": { "src": "assets/img/in-3d/banh-bao/vang.webp", "src_small": "assets/img/in-3d/banh-bao/vang-640.webp", "thumb": "assets/img/in-3d/banh-bao/vang-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Móc khóa bánh bao clicker màu vàng", "caption": "Màu vàng" } },
+              { "id": "xanh-ngoc", "name": "Xanh ngọc", "hex": "#3BC2E0", "image": { "src": "assets/img/in-3d/banh-bao/xanh-ngoc.webp", "src_small": "assets/img/in-3d/banh-bao/xanh-ngoc-640.webp", "thumb": "assets/img/in-3d/banh-bao/xanh-ngoc-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Móc khóa bánh bao clicker màu xanh ngọc", "caption": "Màu xanh ngọc" } },
+              { "id": "trang", "name": "Trắng", "hex": "#EEF1F6", "image": { "src": "assets/img/in-3d/banh-bao/trang.webp", "src_small": "assets/img/in-3d/banh-bao/trang-640.webp", "thumb": "assets/img/in-3d/banh-bao/trang-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Móc khóa bánh bao clicker màu trắng", "caption": "Màu trắng" } },
+              { "id": "do", "name": "Đỏ", "hex": "#D2282C", "image": { "src": "assets/img/in-3d/banh-bao/do.webp", "src_small": "assets/img/in-3d/banh-bao/do-640.webp", "thumb": "assets/img/in-3d/banh-bao/do-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Móc khóa bánh bao clicker màu đỏ", "caption": "Màu đỏ" } }
+            ]
+          }
+        ],
+        "intro": "Một chiếc bánh bao mặt cười nằm trong chiếc xửng hấp mini. Nhấn nhẹ lên mặt bánh để nghe tiếng “tách” vui tai. Khi thả tay, bánh tự bật lên để bạn bấm tiếp.",
+        "details": [
+          {
+            "title": "Điểm nổi bật",
+            "items": [
+              "Tạo hình in 3D với những nếp gấp trên mặt bánh và biểu cảm dễ thương.",
+              "Khoen kim loại để gắn vào chìa khóa, balo hoặc túi xách.",
+              "5 màu: hồng, vàng, xanh ngọc, trắng và đỏ."
+            ]
+          },
+          {
+            "title": "Hợp để",
+            "items": [
+              "Dùng làm móc khóa hằng ngày.",
+              "Làm món quà nhỏ cho bạn bè."
+            ]
+          }
+        ],
+        "specs": [
+          { "label": "Chất liệu", "value": "Nhựa in 3D" },
+          { "label": "Phụ kiện", "value": "Khoen móc khóa kim loại" },
+          { "label": "Màu", "value": "Hồng, vàng, xanh ngọc, trắng, đỏ" }
+        ],
+        "seo": { "title": "Móc khóa bánh bao clicker in 3D – bấm tách tách, 5 màu | SmartCarTech", "description": "Móc khóa bánh bao mặt cười trong xửng hấp mini, nhấn kêu tách, thả tay tự bật lên. 5 màu, khoen kim loại. Quà nhỏ dễ thương, giao hàng toàn quốc." }
+      },
+      {
+        "id": "heo-mat-loi",
+        "name": "Heo mắt lòi xoay mắt",
+        "summary": "Xoay từng mắt bằng tay, đổi biểu cảm ngộ nghĩnh",
+        "price": 35000,
+        "shopee": "",
+        "media": [
+          { "src": "assets/img/in-3d/heo/bia.webp", "src_small": "assets/img/in-3d/heo/bia-640.webp", "thumb": "assets/img/in-3d/heo/bia-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Heo mắt lòi in 3D: mắt lồi tròn, mõm hồng, dáng ngồi mini" },
+          { "video": "assets/video/in-3d/heo.mp4", "poster": "assets/video/in-3d/heo-poster.webp", "duration": "0:13", "width": 720, "height": 1280, "focus": "50% 50%", "alt": "Video xoay mắt bé heo mắt lòi", "sound": true },
+          { "src": "assets/img/in-3d/heo/xoay-mat.webp", "src_small": "assets/img/in-3d/heo/xoay-mat-640.webp", "thumb": "assets/img/in-3d/heo/xoay-mat-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Xoay mắt bằng tay: nhìn lệch hoặc một mắt nhìn lên" },
+          { "src": "assets/img/in-3d/heo/can-canh.webp", "src_small": "assets/img/in-3d/heo/can-canh-640.webp", "thumb": "assets/img/in-3d/heo/can-canh-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Cận cảnh heo mắt lòi: mắt lồi, mõm hồng, đuôi xoắn" },
+          { "src": "assets/img/in-3d/heo/thuc-te.webp", "src_small": "assets/img/in-3d/heo/thuc-te-640.webp", "thumb": "assets/img/in-3d/heo/thuc-te-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Heo mắt lòi đặt trên bàn và cầm trên tay, ảnh chụp thực tế" },
+          { "src": "assets/img/in-3d/heo/qua-tang.webp", "src_small": "assets/img/in-3d/heo/qua-tang-640.webp", "thumb": "assets/img/in-3d/heo/qua-tang-thumb.webp", "width": 1080, "height": 1080, "focus": "50% 50%", "alt": "Heo mắt lòi làm quà tặng" },
+          { "src": "assets/img/in-3d/heo/cam-tay.webp", "src_small": "assets/img/in-3d/heo/cam-tay-640.webp", "thumb": "assets/img/in-3d/heo/cam-tay-thumb.webp", "width": 916, "height": 1717, "focus": "50% 58%", "alt": "Heo mắt lòi màu hồng cầm trên tay" },
+          { "src": "assets/img/in-3d/heo/cam-tay-2.webp", "src_small": "assets/img/in-3d/heo/cam-tay-2-640.webp", "thumb": "assets/img/in-3d/heo/cam-tay-2-thumb.webp", "width": 916, "height": 1717, "focus": "50% 58%", "alt": "Heo mắt lòi màu hồng cầm trên tay, nhìn gần" }
+        ],
+        "intro": "Bé heo hồng có đôi mắt lồi tròn xoe, mõm hồng và chiếc đuôi xoắn. Xoay nhẹ từng mắt bằng tay để bé nhìn lệch sang bên hoặc cho một mắt nhìn lên. Chỉnh một chút là có ngay vẻ mặt ngơ ngác mới!",
+        "details": [
+          {
+            "title": "Điểm nổi bật",
+            "items": [
+              "Mắt xoay bằng tay: bạn chỉnh được hướng nhìn của từng mắt.",
+              "Dáng ngồi nhỏ gọn, hợp để trên bàn làm việc, kệ sách hoặc góc sưu tầm.",
+              "Có lỗ treo nhỏ trên đầu để bạn gắn khoen theo ý thích."
+            ]
+          },
+          {
+            "title": "Hợp để",
+            "items": [
+              "Làm quà cho bạn bè, đồng nghiệp hoặc người thích sưu tầm mô hình ngộ nghĩnh."
+            ]
+          }
+        ],
+        "specs": [
+          { "label": "Chất liệu", "value": "Nhựa in 3D" },
+          { "label": "Màu", "value": "Hồng" }
+        ],
+        "seo": { "title": "Heo mắt lòi xoay mắt bằng tay – mô hình heo hồng mini in 3D | SmartCarTech", "description": "Bé heo hồng mắt lồi in 3D, xoay từng mắt bằng tay để đổi biểu cảm ngộ nghĩnh. Dáng ngồi mini để bàn, có lỗ gắn khoen. Giao hàng toàn quốc." }
+      },
+      {
+        "id": "clicker-cute",
+        "name": "Đồ chơi clicker cute",
+        "summary": "6 mẫu mũ, 2 kiểu thân, bấm tách tách",
+        "price": 35000,
+        "shopee": "",
+        "media": [
+          { "src": "assets/img/in-3d/clicker/xuong-rong.webp", "src_small": "assets/img/in-3d/clicker/xuong-rong-640.webp", "thumb": "assets/img/in-3d/clicker/xuong-rong-thumb.webp", "width": 1080, "height": 1287, "focus": "50% 55%", "alt": "Clicker cute mũ xương rồng có hoa hồng trên đỉnh" },
+          { "video": "assets/video/in-3d/clicker-cute.mp4", "poster": "assets/video/in-3d/clicker-cute-poster.webp", "duration": "0:43", "width": 720, "height": 1280, "focus": "50% 50%", "alt": "Video bấm thử các bé clicker cute, nghe tiếng tách", "sound": true },
+          { "src": "assets/img/in-3d/clicker/cam-tay.webp", "src_small": "assets/img/in-3d/clicker/cam-tay-640.webp", "thumb": "assets/img/in-3d/clicker/cam-tay-thumb.webp", "width": 1080, "height": 1919, "focus": "50% 35%", "alt": "Hai bé clicker mũ dâu tây và mũ xương rồng trên tay" },
+          { "src": "assets/img/in-3d/clicker/co-may-man.webp", "src_small": "assets/img/in-3d/clicker/co-may-man-640.webp", "thumb": "assets/img/in-3d/clicker/co-may-man-thumb.webp", "width": 1080, "height": 1156, "focus": "50% 60%", "alt": "Các bé clicker mũ cỏ may mắn cầm trên tay" },
+          { "src": "assets/img/in-3d/clicker/hoa-hong.webp", "src_small": "assets/img/in-3d/clicker/hoa-hong-640.webp", "thumb": "assets/img/in-3d/clicker/hoa-hong-thumb.webp", "width": 1080, "height": 1919, "focus": "50% 68%", "alt": "Clicker mũ hoa hồng cạnh mũ lá ngân hạnh" },
+          { "src": "assets/img/in-3d/clicker/la-ngan-hanh.webp", "src_small": "assets/img/in-3d/clicker/la-ngan-hanh-640.webp", "thumb": "assets/img/in-3d/clicker/la-ngan-hanh-thumb.webp", "width": 1080, "height": 1919, "focus": "50% 72%", "alt": "Clicker mũ lá ngân hạnh, thân Nết Na" }
+        ],
+        "options": [
+          {
+            "id": "mu", "name": "Mũ",
+            "values": [
+              { "id": "xuong-rong", "name": "Mũ Xương Rồng", "image": { "src": "assets/img/in-3d/clicker/xuong-rong.webp", "src_small": "assets/img/in-3d/clicker/xuong-rong-640.webp", "thumb": "assets/img/in-3d/clicker/xuong-rong-thumb.webp", "width": 1080, "height": 1287, "focus": "50% 55%", "alt": "Clicker mũ xương rồng", "caption": "Mũ Xương Rồng" } },
+              { "id": "dau-tay", "name": "Mũ Dâu Tây", "image": { "src": "assets/img/in-3d/clicker/dau-tay.webp", "src_small": "assets/img/in-3d/clicker/dau-tay-640.webp", "thumb": "assets/img/in-3d/clicker/dau-tay-thumb.webp", "width": 1080, "height": 1919, "focus": "50% 62%", "alt": "Clicker mũ dâu tây, thân Nết Na", "caption": "Mũ Dâu Tây (ảnh với thân Nết Na)" } },
+              { "id": "chum-nho", "name": "Mũ Chùm Nho", "image": { "src": "assets/img/in-3d/clicker/chum-nho.webp", "src_small": "assets/img/in-3d/clicker/chum-nho-640.webp", "thumb": "assets/img/in-3d/clicker/chum-nho-thumb.webp", "width": 1080, "height": 1919, "focus": "55% 62%", "alt": "Clicker mũ chùm nho, thân Mắt Hí", "caption": "Mũ Chùm Nho (ảnh với thân Mắt Hí)" } },
+              { "id": "hoa-hong", "name": "Mũ Hoa Hồng", "image": { "src": "assets/img/in-3d/clicker/hoa-hong.webp", "src_small": "assets/img/in-3d/clicker/hoa-hong-640.webp", "thumb": "assets/img/in-3d/clicker/hoa-hong-thumb.webp", "width": 1080, "height": 1919, "focus": "50% 68%", "alt": "Clicker mũ hoa hồng", "caption": "Mũ Hoa Hồng: em ở giữa" } },
+              { "id": "la-ngan-hanh", "name": "Mũ Lá Ngân Hạnh", "hint": "Mẫu này không có móc khóa.", "image": { "src": "assets/img/in-3d/clicker/la-ngan-hanh.webp", "src_small": "assets/img/in-3d/clicker/la-ngan-hanh-640.webp", "thumb": "assets/img/in-3d/clicker/la-ngan-hanh-thumb.webp", "width": 1080, "height": 1919, "focus": "50% 72%", "alt": "Clicker mũ lá ngân hạnh", "caption": "Mũ Lá Ngân Hạnh (không có móc khóa)" } },
+              { "id": "co-may-man", "name": "Mũ Cỏ May Mắn", "image": { "src": "assets/img/in-3d/clicker/co-may-man.webp", "src_small": "assets/img/in-3d/clicker/co-may-man-640.webp", "thumb": "assets/img/in-3d/clicker/co-may-man-thumb.webp", "width": 1080, "height": 1156, "focus": "50% 60%", "alt": "Clicker mũ cỏ may mắn", "caption": "Mũ Cỏ May Mắn" } }
+            ]
+          },
+          {
+            "id": "than", "name": "Thân",
+            "values": [
+              { "id": "mat-hi", "name": "Thân Mắt Hí", "hint": "Mắt cười híp, má hồng tinh nghịch.", "image": { "src": "assets/img/in-3d/clicker/chum-nho.webp", "src_small": "assets/img/in-3d/clicker/chum-nho-640.webp", "thumb": "assets/img/in-3d/clicker/chum-nho-thumb.webp", "width": 1080, "height": 1919, "focus": "55% 62%", "alt": "Clicker thân Mắt Hí: mắt cười híp, má hồng", "caption": "Thân Mắt Hí (ảnh với mũ Chùm Nho)" } },
+              { "id": "net-na", "name": "Thân Nết Na", "hint": "Mắt tròn, gương mặt dịu dàng.", "image": { "src": "assets/img/in-3d/clicker/dau-tay.webp", "src_small": "assets/img/in-3d/clicker/dau-tay-640.webp", "thumb": "assets/img/in-3d/clicker/dau-tay-thumb.webp", "width": 1080, "height": 1919, "focus": "50% 62%", "alt": "Clicker thân Nết Na: mắt tròn, dịu dàng", "caption": "Thân Nết Na (ảnh với mũ Dâu Tây)" } }
+            ]
+          }
+        ],
+        "intro": "Nhấn nhẹ lên mũ để nghe tiếng “tách” vui tai. Thả tay, mũ tự bật lên để bạn bấm tiếp. Bé clicker nhỏ gọn, vừa để bấm vui tay lúc nghỉ, vừa có thể trang trí góc bàn hoặc sưu tầm theo mẫu yêu thích.",
+        "details": [
+          {
+            "title": "Điểm nổi bật",
+            "items": [
+              "Có sẵn móc khóa để gắn vào balo, túi xách hoặc chùm chìa khóa (riêng Mũ Lá Ngân Hạnh không có móc).",
+              "6 mẫu mũ: Xương Rồng, Dâu Tây, Chùm Nho, Hoa Hồng, Lá Ngân Hạnh, Cỏ May Mắn.",
+              "2 kiểu thân: Mắt Hí (mắt cười híp, má hồng tinh nghịch) và Nết Na (mắt tròn, gương mặt dịu dàng)."
+            ]
+          },
+          {
+            "title": "Cách chọn",
+            "items": [
+              "Chọn mẫu mũ và kiểu thân bạn thích, ví dụ Mũ Xương Rồng + Thân Mắt Hí.",
+              "Xem video để nghe thử tiếng bấm và nhìn cận cảnh các bé clicker."
+            ]
+          }
+        ],
+        "specs": [
+          { "label": "Chất liệu", "value": "Nhựa in 3D" },
+          { "label": "Phụ kiện", "value": "Móc khóa (trừ Mũ Lá Ngân Hạnh)" }
+        ],
+        "seo": { "title": "Đồ chơi clicker cute in 3D – bấm tách tách, phối mũ và thân | SmartCarTech", "description": "Clicker cute in 3D: nhấn mũ kêu tách, thả tay tự bật lên. 6 mẫu mũ (xương rồng, dâu tây, chùm nho…), 2 kiểu thân, có sẵn móc khóa. Giao toàn quốc." }
+      }
+    ],
     "steps": [
-      { "icon": "chat", "title": "Gửi yêu cầu", "text": "Tạo bảng tên, giá đỡ, hoặc gửi mô tả và file 3D ngay trên trang này." },
-      { "icon": "image", "title": "Duyệt ảnh xem trước", "text": "Shop gọi hoặc nhắn Zalo, gửi ảnh xem trước, chốt giá và ngày giao." },
+      { "icon": "chat", "title": "Đặt trên web", "text": "Chọn sản phẩm, màu, mẫu rồi đặt hàng. Bảng tên, giá đỡ thì tạo mẫu ngay trên web; món khác thì gửi mô tả, file 3D." },
+      { "icon": "image", "title": "Shop xác nhận", "text": "Shop gọi hoặc nhắn Zalo chốt đơn, giá và ngày giao. Món in tên, in theo file: shop gửi ảnh xem trước để bạn duyệt." },
       { "icon": "wrench", "title": "In và kiểm tra", "text": "In từng sản phẩm, kiểm tra kỹ trước khi đóng gói." },
       { "icon": "truck", "title": "Giao toàn quốc", "text": "Đóng gói cẩn thận, giao tận nơi trên toàn quốc." }
     ],
@@ -393,6 +822,8 @@
       { "q": "Bảng tên dài bao nhiêu? 1 tầng và 2 tầng khác gì?", "a": "Bảng dài hay ngắn theo số chữ của bạn, dài nhất khoảng 25 cm.\n• 1 tầng: một dòng chữ, tối đa 19 ký tự.\n• 2 tầng: hai dòng chữ xếp chồng, tối đa 24 ký tự cho cả hai dòng.\nSố ký tự tính cả dấu cách và icon, mỗi icon là một ký tự." },
       { "q": "Bảng tên in được mấy màu?", "a": "Tối đa 4 màu trên một bảng, gồm màu thân, màu chữ và màu icon. Chi tiết trên icon (VD chữ f của Facebook, nút play của YouTube) in cùng màu chữ. Lá cờ luôn in đỏ sao vàng." },
       { "q": "Cần nhiều bảng tên khác nhau (cho công ty, lớp học) thì đặt thế nào?", "a": "Tạo một bảng mẫu rồi ghi danh sách tên vào ô Ghi chú, hoặc gửi danh sách qua Zalo. Shop sẽ gọi xác nhận số lượng và giá." },
+      { "q": "Muốn đặt nhiều sản phẩm khác nhau thì làm sao?", "a": "Mỗi đơn trên web là một sản phẩm (một mẫu, một màu, số lượng tùy bạn). Gửi xong một đơn, bấm Đặt thêm: tên, số điện thoại, địa chỉ đã điền sẵn. Hoặc ghi các món khác vào ô Ghi chú, shop gọi xác nhận cả đơn." },
+      { "q": "Combo 6 em ma cute chọn mẫu thế nào?", "a": "Chọn Combo 6 em rồi ghi vào ô Ghi chú 6 em bạn muốn (mẫu và màu, mỗi em một màu cũng được). Không ghi chú thì shop giao 6 em bất kỳ." },
       { "q": "Giá đỡ điện thoại dùng thế nào?", "a": "Giá đỡ gập lại thành một thanh nhỏ, tên của bạn khắc ở mặt bên. Khi dùng, mở phần đỡ ra rồi dựng điện thoại lên." },
       { "q": "Chưa có file 3D thì có in được không?", "a": "Gửi ảnh, kích thước và mô tả món cần in qua form “In theo file của bạn” hoặc qua Zalo. Shop xem rồi tư vấn cách làm." },
       { "q": "Sản phẩm làm bằng gì, để ở đâu được?", "a": "Sản phẩm in bằng nhựa PLA, hợp dùng trong nhà. Tránh để nơi nắng gắt hoặc trong ô tô vì nhựa có thể mềm, cong khi quá nóng." },

@@ -3,8 +3,9 @@
  *
  * Script này làm 5 việc:
  * 1. Lưu đơn hàng & yêu cầu tư vấn từ web vào Google Sheet: mỗi đơn là 1 dòng ở trang tính
- *    "Đơn hàng", mỗi yêu cầu tư vấn ở trang tính "Tư vấn". Đơn bảng tên, giá đỡ điện thoại và yêu cầu in theo
- *    file từ trang In 3D (in-3d.html) ở trang tính "In 3D", có cột "Trạng thái" để shop theo dõi từng đơn.
+ *    "Đơn hàng", mỗi yêu cầu tư vấn ở trang tính "Tư vấn". Đơn In 3D (bảng tên, giá đỡ điện thoại, sản phẩm in sẵn
+ *    như cây thông, ma cute…) và yêu cầu in theo file (in-3d.html, san-pham-in-3d.html) ở trang tính "In 3D", có cột
+ *    "Trạng thái" để shop theo dõi từng đơn.
  *    Web chờ script trả về "ok" (đã lưu) mới báo khách "Đã gửi" — khách không nhắn Zalo nữa,
  *    nên điền NOTIFY_EMAIL để biết khi có đơn mới.
  *    Ai cũng gửi thẳng được tới script, nên script không tin số liệu gửi lên: tên sản phẩm và tổng tiền
@@ -95,6 +96,8 @@ const COMMISSION_OLD_RATE = 'Hoa hồng mỗi sản phẩm (₫)'; // Tên cột
 // Cột "Mã" ở trang đó: bộ xe là "dòng:bộ" như products.json (VD "pro:day-du"); bảng tên thêm id kiểu bảng (1-tang, 2-tang)
 const COMMISSION_PLATE = 'in-3d:bang-ten:';
 const COMMISSION_STAND = 'in-3d:gia-do';
+// Sản phẩm in sẵn (products.json → print3d.products, VD cây thông): thêm id sản phẩm; lựa chọn có giá riêng (combo) thêm ":" + id
+const COMMISSION_ITEM = 'in-3d:sp:';
 // Chi phí của đơn (cột Chi phí ở trang Đơn hàng, In 3D) tự điền khi có đơn mới: chi phí mỗi sản phẩm ở trang COST_SHEET × số
 // lượng. Trang đó script tạo như trang Hoa hồng seller (mỗi sản phẩm trên web một dòng, admin điền chi phí); chỉ admin sửa, admin
 // cho manager, seller xem (chỉ xem) ở mục Tài khoản. Sửa chi phí ở đó thì đơn mới dùng số mới ngay; đơn đã có giữ số đã ghi
@@ -124,7 +127,8 @@ const PRINT_STATUS_COL = 'Trạng thái'; // Shop chọn ở ô thả xuống; �
 const PRINT_STATUSES = ['Mới', 'Đã liên hệ', 'Đã chốt', 'Đang in', 'Đã giao', 'Huỷ'];
 const PRINT_HEADER = ['Thời gian', 'Mã', 'Loại', 'Họ tên', 'SĐT', 'Địa chỉ', 'Nội dung', 'Số lượng', 'Tạm tính (₫)', ORDER_CHECK_COL, 'Ghi chú', PRINT_STATUS_COL,
   ...SELLER_COLS, ...MONEY_COLS, ORDER_NET_COL, COMMISSION_PCT_COL];
-const PRINT_KINDS = ['Bảng tên để bàn', 'Giá đỡ điện thoại', 'In theo file']; // Cột "Loại", giống plateRow_, standRow_, fileRow_
+// Cột "Loại", giống plateRow_, standRow_, fileRow_. Đơn sản phẩm in sẵn ghi tên sản phẩm (productRow_, ô thả xuống: printKinds_)
+const PRINT_KINDS = ['Bảng tên để bàn', 'Giá đỡ điện thoại', 'In theo file'];
 // Chữ in trên bảng tên: chữ cái (có dấu tiếng Việt), số, dấu câu thường dùng. Giống assets/js/print3d.js
 const PLATE_TEXT_RE = /^[\p{Script=Latin}\p{M}\p{Nd} .,:;!?&'"’‘“”()\/+\-–—#@*]*$/u;
 
@@ -375,12 +379,12 @@ function saveLead_(data) {
   return 'ok';
 }
 
-/* ---------- Trang In 3D: đơn bảng tên, giá đỡ điện thoại, yêu cầu in theo file ---------- */
+/* ---------- Trang In 3D: đơn bảng tên, giá đỡ điện thoại, sản phẩm in sẵn, yêu cầu in theo file ---------- */
 
-const PRINT_ROWS = { 'bang-ten': plateRow_, 'gia-do': standRow_, 'theo-file': fileRow_ };
+const PRINT_ROWS = { 'bang-ten': plateRow_, 'gia-do': standRow_, 'san-pham': productRow_, 'theo-file': fileRow_ };
 
 /**
- * Mỗi đơn bảng tên, giá đỡ điện thoại hay yêu cầu in theo file là 1 dòng ở trang tính "In 3D". Cột "Trạng thái"
+ * Mỗi đơn bảng tên, giá đỡ điện thoại, sản phẩm in sẵn hay yêu cầu in theo file là 1 dòng ở trang tính "In 3D". Cột "Trạng thái"
  * có ô thả xuống (Mới → Đã liên hệ → …) để shop theo dõi. Giá tính lại theo products.json như đơn bộ xe.
  */
 function savePrint_(data) {
@@ -403,7 +407,7 @@ function savePrint_(data) {
     const added = addRow_(sh, Object.assign({ 'Thời gian': new Date(), 'Mã': code, 'Họ tên': name, 'SĐT': phone }, row.cells,
       { [PRINT_STATUS_COL]: PRINT_STATUSES[0] }, receivedCell_(sh, row.cells['Tạm tính (₫)']), sellerCells_(seller.name, pct)));
     orderCells_(sh, added, PRINT_STATUSES, Boolean(seller.name));
-    fillCosts_(sh, added, added); // bảng tên, giá đỡ: chi phí theo trang COST_SHEET × số lượng; in theo file: admin ghi sau
+    fillCosts_(sh, added, added); // đơn đặt ngay: chi phí theo trang COST_SHEET × số lượng; in theo file: admin ghi sau
   });
   dashStale_();
   notify_(`${row.title} #${code} – ${name}`, [`${name} – ${phone}`, ...row.email, ...sellerLines_(seller.name, pct, seller.role)].join('\n'));
@@ -476,7 +480,7 @@ function plateRow_(data) {
   return orderRow_('Đơn bảng tên', 'Bảng tên để bàn', { address, content, qty, price, total, checks, note, sold });
 }
 
-/** Đơn giá đỡ điện thoại in tên: tên khắc (in hoa) và màu theo products.json → print3d.stand. */
+/** Đơn giá đỡ điện thoại in tên: tên khắc (in hoa) và màu theo products.json → print3d.stand (màu có trong stand.colors). */
 function standRow_(data) {
   const s = data.stand || {};
   const text = clean_(String(s.text == null ? '' : s.text).normalize('NFC'), 40).toUpperCase();
@@ -491,12 +495,64 @@ function standRow_(data) {
   if (cat && !cat.stand) return null; // shop đã bỏ sản phẩm này khỏi products.json
   const color = cat ? findById_(cat.colors, s.color_id) : { name: clean_(s.color, 40) };
   if (!color || !color.name) return null;
+  // stand.colors: id các màu giá đỡ in được (trong print3d.colors); không có danh sách thì màu nào cũng được
+  if (cat && Array.isArray(cat.stand.colors) && !cat.stand.colors.includes(color.id)) return null;
   if (cat && Array.from(text).length > (Number(cat.stand.max_chars) || 10)) return null;
 
   const price = cat ? Number(cat.stand.price) || 0 : Number(data.price) || 0;
   const total = printTotal_(price, qty, data, checks, Boolean(cat));
   const content = [`Tên khắc: ${text}`, `Màu: ${color.name}`];
   return orderRow_('Đơn giá đỡ điện thoại', 'Giá đỡ điện thoại', { address, content, qty, price, total, checks, note, sold: { key: COMMISSION_STAND, qty } });
+}
+
+/**
+ * Đơn một sản phẩm in sẵn (cây thông, ma cute…): products.json → print3d.products, trừ bảng tên, giá đỡ (có `maker`: plateRow_,
+ * standRow_). Mỗi nhóm lựa chọn (Màu, Mẫu…) chọn đúng 1 giá trị có trong file. Giá trị có `price` (VD Combo 6 em) thay giá sản phẩm
+ * và là một sản phẩm riêng ở trang Chi Phí, Hoa hồng seller; có `skip` thì bỏ các nhóm đó (combo đủ màu thì không chọn màu).
+ * Cột "Loại" ghi tên sản phẩm như ở trang Chi Phí (commissionProducts_) để tự điền chi phí. Không đọc được products.json thì lưu theo
+ * tên web gửi (lựa chọn web gửi kèm `price` là lựa chọn có giá riêng), cột "Kiểm tra" nhắc đối chiếu lại.
+ */
+function productRow_(data) {
+  const p = data.product || {};
+  const qty = Number(data.qty);
+  const address = clean_(data.address, 300, true);
+  const note = clean_(data.note, 500, true);
+  if (!Number.isInteger(qty) || qty < 1 || qty > 99 || address.length < 10) return null;
+  const sent = (Array.isArray(p.options) ? p.options : []).slice(0, 10).filter((o) => o && typeof o === 'object');
+  const slug = (v) => String(v == null ? '' : v).replace(/[^\w-]/g, '').slice(0, 40);
+
+  const checks = [];
+  const cat = printCatalog_(checks);
+  let item;
+  let picks; // [{ group: { name }, value: { id, name, price } }] theo thứ tự nhóm trong products.json
+  if (cat) {
+    item = findById_(cat.products, p.id);
+    if (!item || item.maker) return null; // shop đã bỏ sản phẩm này, hay bảng tên, giá đỡ gửi nhầm loại đơn
+    const groups = (item.options || []).map((g) => {
+      const o = sent.find((x) => x.group_id === g.id);
+      return { group: g, value: o ? findById_(g.values, o.value_id) : null };
+    });
+    const skip = new Set(groups.flatMap((x) => (x.value && x.value.skip) || []));
+    picks = groups.filter((x) => !skip.has(x.group.id));
+    if (picks.some((x) => !x.value)) return null;
+  } else {
+    item = { id: slug(p.id), name: clean_(p.name, 80) };
+    picks = sent.map((o) => ({ group: { name: clean_(o.group, 40) }, value: { id: slug(o.value_id), name: clean_(o.value, 60), price: o.price } }));
+    if (!item.id || !item.name || picks.some((x) => !x.group.name || !x.value.name)) return null;
+  }
+
+  const own = picks.find((x) => Number(x.value.price) > 0); // lựa chọn có giá riêng (combo)
+  const price = cat ? Number(own ? own.value.price : item.price) || 0 : Number(data.price) || 0;
+  const total = printTotal_(price, qty, data, checks, Boolean(cat));
+  const kind = own ? printItemName_(item, own.value) : item.name;
+  const content = picks.map((x) => `${x.group.name}: ${x.value.name}`);
+  const sold = { key: `${COMMISSION_ITEM}${item.id}${own ? `:${own.value.id}` : ''}`, qty };
+  return orderRow_(`Đơn ${item.name}`, kind, { address, content, qty, price, total, checks, note, sold });
+}
+
+/** Tên một lựa chọn có giá riêng của sản phẩm in sẵn, ở cột "Loại" và trang Chi Phí: "Ma cute in 3D – Combo 6 em". */
+function printItemName_(item, value) {
+  return `${item.name} – ${value.name}`;
 }
 
 /** Tổng tiền theo giá trong products.json; tổng web gửi khác thì ghi lời nhắc vào cột "Kiểm tra". */
@@ -510,7 +566,7 @@ function printTotal_(price, qty, data, checks, known) {
   return total;
 }
 
-/** Dòng ở trang tính "In 3D" và email báo shop cho một đơn đặt ngay (bảng tên, giá đỡ). `sold`: tính hoa hồng. */
+/** Dòng ở trang tính "In 3D" và email báo shop cho một đơn đặt ngay (bảng tên, giá đỡ, sản phẩm in sẵn). `sold`: tính hoa hồng. */
 function orderRow_(title, kind, o) {
   return {
     title,
@@ -557,23 +613,28 @@ function findById_(list, id) {
   return (list || []).find((x) => x && x.id === id) || null;
 }
 
-/** products.json trên website (đã đọc thành object), lưu tạm 10 phút. */
+// Phần products.json chỉ để hiện trên web (ảnh, video, mô tả, SEO…): script không dùng, bỏ trước khi lưu tạm
+const SITE_DISPLAY_KEYS = ['_huong_dan', 'site', 'seo', 'faq', 'steps', 'specs', 'media', 'gallery', 'image', 'video', 'videos',
+  'intro', 'details', 'features', 'components', 'guide', 'contents', 'custom', 'summary', 'hint'];
+
+/**
+ * products.json trên website (đã đọc thành object, bỏ SITE_DISPLAY_KEYS ở mọi cấp), lưu tạm 10 phút. Cả file lớn hơn 100 KB,
+ * mức tối đa của bộ nhớ tạm, nên chỉ lưu phần script dùng (giá, lựa chọn).
+ */
 function siteData_() {
   const cache = CacheService.getScriptCache();
-  let text = cache.get('products');
-  const fresh = !text;
-  if (fresh) {
-    const res = UrlFetchApp.fetch(`${SITE_URL}/products.json`, { muteHttpExceptions: true });
-    if (res.getResponseCode() !== 200) throw new Error(`HTTP ${res.getResponseCode()}`);
-    text = res.getContentText('UTF-8');
-  }
-  const data = JSON.parse(text);
-  if (fresh) {
-    try {
-      cache.put('products', text, 600);
-    } catch (err) {
-      console.warn(err); // file lớn hơn 100 KB thì không lưu tạm được: lần sau đọc lại
-    }
+  const hit = cache.get('products');
+  if (hit) return JSON.parse(hit);
+  const res = UrlFetchApp.fetch(`${SITE_URL}/products.json`, { muteHttpExceptions: true });
+  if (res.getResponseCode() !== 200) throw new Error(`HTTP ${res.getResponseCode()}`);
+  const drop = new Set(SITE_DISPLAY_KEYS);
+  const slim = (v) => (Array.isArray(v) ? v.map(slim) : v && typeof v === 'object'
+    ? Object.fromEntries(Object.entries(v).filter(([k]) => !drop.has(k)).map(([k, x]) => [k, slim(x)])) : v);
+  const data = slim(JSON.parse(res.getContentText('UTF-8')));
+  try {
+    cache.put('products', JSON.stringify(data), 600);
+  } catch (err) {
+    console.warn(err); // vẫn lớn hơn 100 KB thì không lưu tạm được: lần sau đọc lại
   }
   return data;
 }
@@ -593,11 +654,26 @@ function productNames_() {
   }
 }
 
+/**
+ * Ô thả xuống "Loại" ở trang In 3D: bảng tên, giá đỡ, các sản phẩm in sẵn (tên như trang COST_SHEET, kể cả combo), in theo file.
+ * Không đọc được products.json thì chỉ PRINT_KINDS.
+ */
+function printKinds_() {
+  try {
+    const items = commissionProducts_().filter((x) => x.key.startsWith(COMMISSION_ITEM)).map((x) => x.name);
+    return [...PRINT_KINDS.slice(0, 2), ...items, ...PRINT_KINDS.slice(2)];
+  } catch (err) {
+    console.warn(err);
+    return PRINT_KINDS;
+  }
+}
+
 /* ---------- Hoa hồng seller: mức cho mỗi sản phẩm ở trang COMMISSION_SHEET ---------- */
 
 /**
- * Sản phẩm trên web, mỗi sản phẩm một dòng ở trang COMMISSION_SHEET và COST_SHEET: { key (cột "Mã"), name, price }. In theo file
- * chưa có giá nên không có dòng: admin ghi % hoa hồng, chi phí ở từng đơn.
+ * Sản phẩm trên web, mỗi sản phẩm một dòng ở trang COMMISSION_SHEET và COST_SHEET: { key (cột "Mã"), name, price }. Sản phẩm in sẵn
+ * (print3d.products) một dòng, thêm một dòng cho mỗi lựa chọn có giá riêng (VD Combo 6 em). In theo file chưa có giá nên không có
+ * dòng: admin ghi % hoa hồng, chi phí ở từng đơn.
  */
 function commissionProducts_() {
   const data = siteData_();
@@ -610,6 +686,13 @@ function commissionProducts_() {
     list.push({ key: COMMISSION_PLATE + x.id, name: `${PRINT_KINDS[0]} – ${x.name}`, price: Number(x.price) || 0 });
   });
   if (p.stand) list.push({ key: COMMISSION_STAND, name: PRINT_KINDS[1], price: Number(p.stand.price) || 0 });
+  // Bảng tên, giá đỡ cũng có trong print3d.products (có `maker`) nhưng đã có dòng ở trên
+  (p.products || []).filter((x) => x && x.id && x.name && !x.maker).forEach((x) => {
+    list.push({ key: COMMISSION_ITEM + x.id, name: x.name, price: Number(x.price) || 0 });
+    (x.options || []).forEach((g) => (g.values || []).filter((v) => Number(v.price) > 0).forEach((v) => {
+      list.push({ key: `${COMMISSION_ITEM}${x.id}:${v.id}`, name: printItemName_(x, v), price: Number(v.price) });
+    }));
+  });
   return list;
 }
 
@@ -798,7 +881,8 @@ function costTable_(ss) {
 /**
  * Sản phẩm của đơn ở dòng `row` (giá trị các ô; `cols`: profitCols_) để tính chi phí: [{ key, name, qty }], không đọc ra được thì
  * null. Đơn hàng: ô Sản phẩm (productLines_). In 3D: giá đỡ theo Loại, bảng tên theo Loại và kiểu bảng ở dòng "Kiểu: …" của Nội
- * dung (như đơn web ghi); Số lượng trống là 1. In theo file không có sản phẩm cố định: null.
+ * dung (như đơn web ghi), sản phẩm in sẵn: Loại là tên sản phẩm ở trang COST_SHEET (productRow_); Số lượng trống là 1. In theo
+ * file không có sản phẩm cố định: null.
  */
 function costItems_(row, cols) {
   const cell = (c) => (c > 0 && row[c - 1] != null ? row[c - 1] : '');
@@ -812,8 +896,9 @@ function costItems_(row, cols) {
   const kind = matchText_(cell(cols.kind));
   if (kind === matchText_(PRINT_KINDS[1])) return [{ key: COMMISSION_STAND, name: PRINT_KINDS[1], qty }];
   const layout = String(cell(cols.content)).match(/^Kiểu: *(.+)$/m);
-  if (kind === matchText_(PRINT_KINDS[0]) && layout) return [{ key: '', name: `${PRINT_KINDS[0]} – ${layout[1].trim()}`, qty }];
-  return null;
+  if (kind === matchText_(PRINT_KINDS[0])) return layout ? [{ key: '', name: `${PRINT_KINDS[0]} – ${layout[1].trim()}`, qty }] : null;
+  if (!kind || kind.includes('theo file')) return null;
+  return [{ key: '', name: String(cell(cols.kind)).trim(), qty }];
 }
 
 /** Chi phí của đơn: tổng chi phí mỗi sản phẩm × số lượng. Có sản phẩm chưa có chi phí (hay không có ở trang COST_SHEET): null. */
@@ -934,8 +1019,8 @@ function catalog_() {
 }
 
 /**
- * Bảng màu, bảng tên (kiểu bảng kèm giá, kiểu chữ, icon) và giá đỡ đang bán: products.json → print3d.
- * Không đọc được products.json thì trả null và ghi lời nhắc vào `checks` (cột "Kiểm tra"): đơn vẫn được lưu.
+ * Bảng màu, bảng tên (kiểu bảng kèm giá, kiểu chữ, icon), giá đỡ và sản phẩm in sẵn (kèm lựa chọn) đang bán: products.json →
+ * print3d. Không đọc được products.json thì trả null và ghi lời nhắc vào `checks` (cột "Kiểm tra"): đơn vẫn được lưu.
  */
 function printCatalog_(checks) {
   try {
@@ -948,6 +1033,7 @@ function printCatalog_(checks) {
         max_colors: Number(np.max_colors) || 4,
       },
       stand: p.stand || null,
+      products: p.products || [],
     };
   } catch (err) {
     console.error(err);
@@ -1198,7 +1284,8 @@ function checkSetup() {
     CacheService.getScriptCache().remove('products'); // đọc bản mới nhất trên website
     const print = printCatalog_();
     lines.push(`✓ Đọc được bảng giá ${SITE_URL}/products.json: ${new Set(catalog_().values()).size} bộ xe, ` +
-      `${print ? print.nameplate.layouts.length : 0} kiểu bảng tên, ${print && print.stand ? 1 : 0} giá đỡ điện thoại.`);
+      `${print ? print.nameplate.layouts.length : 0} kiểu bảng tên, ${print && print.stand ? 1 : 0} giá đỡ điện thoại, ` +
+      `${print ? print.products.filter((x) => x && !x.maker).length : 0} sản phẩm in 3D khác.`);
   } catch (err) {
     const why = /external_request/.test(err.message)
       ? 'chưa cấp quyền "Kết nối với dịch vụ bên ngoài" (cách cấp: README mục 5, bước 7)'
@@ -1844,7 +1931,7 @@ const ADMIN_RULES = {
     // Nội dung, Số lượng, Tạm tính vẫn sửa được: shop chốt lại với khách, yêu cầu in theo file chờ shop báo giá
     web: { why: 'Web tự ghi cho yêu cầu đặt trên website.', auto: ADMIN_WEB_REVENUE, cols: ['Thời gian', 'Mã', 'Loại', ORDER_CHECK_COL] },
     notWeb: ADMIN_SHIP_WEB_ONLY,
-    choices: { 'Loại': PRINT_KINDS, [PRINT_STATUS_COL]: PRINT_STATUSES, [SELLER_COL]: () => sellerNames_() },
+    choices: { 'Loại': () => printKinds_(), [PRINT_STATUS_COL]: PRINT_STATUSES, [SELLER_COL]: () => sellerNames_() },
   },
   [COST_SHEET]: {
     header: true, noAdd: true,
@@ -4826,7 +4913,7 @@ function writeDashboard_(ss, d) {
 
   section(L.notes, 'Cách tính');
   [
-    'Số đơn: trang Đơn hàng theo cột Nền tảng (trống mà mã đơn dạng SC… là đơn web), cộng đơn In 3D đặt trên web (bảng tên, giá đỡ; không tính đơn Huỷ). Yêu cầu in theo file là yêu cầu báo giá, đếm riêng.',
+    'Số đơn: trang Đơn hàng theo cột Nền tảng (trống mà mã đơn dạng SC… là đơn web), cộng đơn In 3D đặt trên web (bảng tên, giá đỡ, sản phẩm in sẵn; không tính đơn Huỷ). Yêu cầu in theo file là yêu cầu báo giá, đếm riêng.',
     'Doanh thu: cột Doanh thu sau điều chỉnh, đơn chưa điền thì lấy Tổng (₫). Lợi nhuận: cột Lợi nhuận, chỉ có ở đơn đã điền đủ Doanh thu và Chi phí; % lợi nhuận tính trên các đơn đó.',
     'Khách truy cập: số trình duyệt ghé web, đếm ẩn danh (không cookie, không lưu IP); máy đã mở trang quản trị không bị đếm. Theo tháng, mỗi khách tính 1 lần. Tỷ lệ đặt hàng: đơn đặt trên web (bộ xe + In 3D) chia cho khách truy cập.',
     `Tháng này so với cùng kỳ tháng trước: từ ngày 1 tới cùng ngày của tháng trước.${d.undated ? ` Có ${d.undated} đơn chưa có Thời gian nên chưa được tính.` : ''}`,

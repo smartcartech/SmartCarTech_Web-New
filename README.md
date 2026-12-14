@@ -9,7 +9,9 @@ index.html            Trang chủ
 san-pham.html         Sản phẩm (?dong=pro|std&bo=day-du|khung-dong-co-banh|chi-khung)
 huong-dan.html        Hướng dẫn (?dong=…&bo=…)
 dat-hang.html         Đặt hàng (?mua=pro:day-du:2  hoặc  ?tu=gio-hang)
-in-3d.html            In 3D theo yêu cầu: bảng tên để bàn, giá đỡ điện thoại in tên (đặt ngay), in theo file
+in-3d.html            In 3D: lưới các sản phẩm in 3D (như trang shop trên sàn), form báo giá in theo file
+san-pham-in-3d.html   Chi tiết một sản phẩm In 3D (?sp=ma-cute): ảnh, video, chọn mẫu, màu, đặt hàng;
+                      bảng tên, giá đỡ thì tự thiết kế ngay trên trang (?sp=bang-ten-de-ban, ?sp=gia-do-dien-thoai)
 chinh-sach.html       Chính sách bảo hành (#bao-hanh), vận chuyển & đổi trả (#van-chuyen)
 chinh-sach-bao-mat.html  Chính sách bảo mật thông tin khách hàng
 quan-tri.html         Trang quản trị (chỉ admin): xem, sửa dữ liệu Google Sheet ngay trên web — mục 6
@@ -40,7 +42,7 @@ Web chạy trên mọi hosting tĩnh, không cần cài đặt thêm gì trên s
 **Tải lên:**
 
 ```
-index.html  san-pham.html  huong-dan.html  dat-hang.html  in-3d.html  chinh-sach.html  chinh-sach-bao-mat.html  quan-tri.html
+index.html  san-pham.html  huong-dan.html  dat-hang.html  in-3d.html  san-pham-in-3d.html  chinh-sach.html  chinh-sach-bao-mat.html  quan-tri.html
 products.json  robots.txt  sitemap.xml
 assets/        (cả thư mục)
 ```
@@ -59,7 +61,7 @@ Cách làm với từng loại hosting:
 - **Hosting cPanel:** chỉ upload các file trong danh sách "Tải lên" vào `public_html`.
 - **Netlify:** chép các file trong danh sách "Tải lên" sang một thư mục riêng, rồi kéo thả thư mục đó vào app.netlify.com/drop. Đừng kéo thả cả thư mục dự án.
 
-Tên miền **smartcartech.vn** đã được ghi sẵn trong: `og:image` (7 file HTML), `og:url` + `canonical` (index.html, in-3d.html, chinh-sach.html, chinh-sach-bao-mat.html), `SITE_URL` (assets/js/core.js và google-apps-script.gs: script đọc giá ở `SITE_URL/products.json`), `robots.txt` và `sitemap.xml`. Nếu đổi tên miền, sửa hết các chỗ này.
+Tên miền **smartcartech.vn** đã được ghi sẵn trong: `og:image` (8 file HTML), `og:url` + `canonical` (index.html, in-3d.html, chinh-sach.html, chinh-sach-bao-mat.html; san-pham-in-3d.html có `og:url`), `SITE_URL` (assets/js/core.js và google-apps-script.gs: script đọc giá ở `SITE_URL/products.json`), `robots.txt` và `sitemap.xml`. Nếu đổi tên miền, sửa hết các chỗ này.
 
 - Web phải chạy ở **gốc tên miền** (`https://smartcartech.vn/index.html`), không đặt trong thư mục con.
 - Bật **HTTPS** trên hosting và chuyển hướng `www.smartcartech.vn` → `smartcartech.vn` cho thống nhất.
@@ -93,13 +95,16 @@ Tên miền **smartcartech.vn** đã được ghi sẵn trong: `og:image` (7 fil
 | Chức năng ("Xe làm được gì?") | `lines[].features` |
 | Bảng thông số & so sánh | `specs` — mỗi dòng có `label`, `pro`, `std`. Hàng nào `pro` khác `std` sẽ tự được đánh dấu vạch xanh |
 | Câu hỏi thường gặp | `faq` |
-| **Trang In 3D:** bảng màu nhựa | `print3d.colors` — `id`, `name`, `hex` (màu gần giống cuộn nhựa). Bảng tên và giá đỡ dùng chung bảng màu này. Bỏ màu hết nhựa: xoá dòng đó, nhớ đổi các chỗ đang dùng `id` của nó |
+| **Trang In 3D:** các sản phẩm (thẻ ở trang In 3D, trang chi tiết) | `print3d.products` — mỗi sản phẩm: `id` (nằm trong link `san-pham-in-3d.html?sp=<id>` và trong mã sản phẩm ở trang Chi Phí, Hoa hồng seller: đã bán thì đừng đổi), `name`, `price` (VD `35000`), `badge` (nhãn trên ảnh, VD "Noel"), `summary` (dòng dưới tên), `shopee` (link sàn; trống thì ẩn nút), `media` (như dòng *Ảnh, video thực tế*), `intro`, `details` (mỗi mục `title`, `items`), `specs` (`label`, `value`), `seo`. Thứ tự trong danh sách là thứ tự thẻ trên trang In 3D |
+| Lựa chọn của sản phẩm (màu, mẫu…) | `print3d.products[].options` — mỗi nhóm có `id`, `name` (VD "Màu", "Mẫu"), `values`. Mỗi lựa chọn: `id`, `name`, `hex` (chấm màu trên nút) hoặc `image` (ảnh nhỏ trên nút; khách bấm thì khung ảnh lớn hiện ảnh này), `price` (giá riêng, VD Combo 6 em `125000`), `skip` (ẩn nhóm khác, VD combo không chọn màu: `["mau"]`), `hint` (dòng nhắc dưới nút và trong khung đặt hàng). Khách phải chọn đủ mỗi nhóm một lựa chọn; chưa chọn lựa chọn có giá riêng thì web hiện khoảng giá |
+| Bảng tên, giá đỡ trong danh sách sản phẩm | Dòng có `maker` (`"nameplate"`, `"stand"`) chỉ ghi `id`, `badge`, `intro`, `details`, `specs`, `seo`; tên, giá, ảnh lấy ở `print3d.nameplate`, `print3d.stand`. Trang chi tiết của 2 sản phẩm này có phần tự thiết kế thay cho nút Đặt hàng |
+| Bảng màu nhựa | `print3d.colors` — `id`, `name`, `hex` (màu gần giống cuộn nhựa). Bảng tên và giá đỡ dùng chung bảng màu này. Bỏ màu hết nhựa: xoá dòng đó, nhớ đổi các chỗ đang dùng `id` của nó |
 | Kiểu bảng tên, số ký tự, giá | `print3d.nameplate.layouts` — `lines` (1 hoặc 2 dòng chữ), `max_chars` (số ký tự tối đa của **cả bảng**: mọi dòng, tính cả dấu cách và icon, mỗi icon là 1 ký tự; hiện là 19 và 24), `price` (VD `119000`; để `0` thì web hiện "Liên hệ", shop báo giá khi gọi xác nhận). Bảng dài hay ngắn theo số chữ, không có cỡ để chọn |
 | Kiểu chữ bảng tên | `print3d.nameplate.fonts` — `name` (tên hiện cho khách), `family` (tên font trên Google Fonts, phải có bộ chữ *Vietnamese*), `weight` (độ đậm). Tải đúng font đó từ fonts.google.com và cài vào máy tính để Bambu Studio dùng: bản in mới giống hình xem trước |
-| Icon bảng tên | `print3d.nameplate.icons` — `id`, `name`, `color` (màu chọn sẵn khi khách chọn icon). `fixed`: icon luôn in đúng các màu này (lá cờ: đỏ, vàng). Chỉ dùng được các icon đã có hình vẽ trong `assets/js/print3d.js` (`khong`, `tiktok`, `facebook`, `youtube`, `dien-thoai`, `trai-tim`, `no`, `co`); icon mới cần vẽ thêm trong file đó |
+| Icon bảng tên | `print3d.nameplate.icons` — `id`, `name`, `color` (màu chọn sẵn khi khách chọn icon). `fixed`: icon luôn in đúng các màu này (lá cờ: đỏ, vàng). Chỉ dùng được các icon đã có hình vẽ trong `assets/js/print3d-makers.js` (`khong`, `tiktok`, `facebook`, `youtube`, `dien-thoai`, `trai-tim`, `no`, `co`); icon mới cần vẽ thêm trong file đó |
 | Tối đa mấy màu, lựa chọn có sẵn | `print3d.nameplate.max_colors` (4 = số khe AMS lite: tính màu thân, chữ, icon; chi tiết icon in cùng màu chữ). `print3d.nameplate.default` — kiểu bảng, kiểu chữ, icon trước/sau tên, màu thân, màu chữ khi khách mới vào trang |
-| Giá đỡ điện thoại | `print3d.stand` — `max_chars` (số ký tự tối đa của tên khắc, tính cả dấu cách; hiện là 11), `price`, `color` (màu chọn sẵn). Tên luôn khắc in hoa |
-| Ảnh, video thực tế | `print3d.nameplate.media`, `print3d.stand.media` — ảnh: `src`, `src_small`, `thumb`, `width`, `height`, `alt`, `focus` (điểm giữa khi cắt ô vuông nhỏ, VD `"50% 68%"`: 68% là đặt sản phẩm thấp xuống); video: `video`, `poster`, `duration`, `alt`. Ảnh đầu tiên của mỗi sản phẩm cũng là ảnh thẻ ở đầu trang |
+| Giá đỡ điện thoại | `print3d.stand` — `max_chars` (số ký tự tối đa của tên khắc, tính cả dấu cách; hiện là 11), `price`, `color` (màu chọn sẵn), `colors` (các màu giá đỡ đang bán, theo thứ tự hiện: `id` trong `print3d.colors`; bỏ dòng này thì bán mọi màu của bảng màu). Tên luôn khắc in hoa |
+| Ảnh, video thực tế | `print3d.nameplate.media`, `print3d.stand.media`, `print3d.products[].media` — ảnh: `src`, `src_small`, `thumb`, `width`, `height`, `alt`, `focus` (điểm giữa khi cắt ô vuông nhỏ, VD `"50% 68%"`: 68% là đặt sản phẩm thấp xuống); video: `video`, `poster`, `duration`, `alt`. Ảnh đầu tiên của mỗi sản phẩm là ảnh thẻ ở trang In 3D. Trang chi tiết hiện ảnh trong khung vuông, không cắt; bấm video là phát ngay trong khung, có tiếng |
 | Thẻ "In theo file", khung "Shop in được", vật liệu | `print3d.custom` — `name`, `summary`, `photo` (ảnh thẻ), `specs` (mỗi dòng `label`, `value`), `materials` |
 | Các bước đặt in, câu hỏi thường gặp trang In 3D | `print3d.steps` (`icon` là tên hình trong `icons.svg`, VD `chat`, `image`, `wrench`, `truck`), `print3d.faq` |
 
@@ -113,6 +118,7 @@ Tên miền **smartcartech.vn** đã được ghi sẵn trong: `og:image` (7 fil
 - **SC Tech (bộ khung + động cơ + bánh, bộ chỉ khung):** ảnh trong `assets/img/sc-tech/`, video quay thực tế trong `assets/video/sc-tech/`, xuất từ `source image and video/SC Tech/` bằng `python scripts/prepare-sc-tech-media.py` (thêm `--force` để xuất lại). Ảnh do shop tự hậu kỳ nền studio tối giống bộ SC Tech Pro; script chỉ xuất WebP 1536/640/324px, không cắt, không chỉnh màu. Master PNG nằm trong `edited/`: thư mục nguồn không có file gốc nền tối nên master được chép nguyên từ ảnh 1536px đang dùng trên web. Có file gốc đẹp hơn thì chép đè vào `edited/` đúng tên rồi chạy `--images-only --force`. Bản nền bàn gỗ cũ lưu trong `edited/previous-wood-desk/`. Ảnh nào dùng và đoạn video nào được ghép đều ghi ở đầu script. Video giữ nguyên bối cảnh quay (có chậu hoa, tượng đồ chơi, hộp dụng cụ phía sau) theo lựa chọn của shop; quay lại trên bàn trống thì chỉ cần sửa đoạn cắt trong script rồi xuất lại.
 - **SC Tech bộ đầy đủ:** 5 ảnh shop đã tự hậu kỳ (nền studio tối) trong `source image and video/SC Tech/SC Tech day du/`. Script chỉ đặt tên mới `xe-day-du*.webp` và xuất WebP 1536/640/324px, không cắt, không chỉnh màu; file gốc giữ nguyên tên. Video `xe-day-du.mp4` (0:19) chỉ cắt ghép từ `sc tech day du.mp4`: nhấc xe xem nóc, mặt trước, mặt bên → phía sau, hộp pin → xe đặt trên bàn. Giữ màu quay gốc, bỏ tiếng. Bộ media này dùng cho gallery dòng SC Tech (bộ đầy đủ), thẻ trang chủ, giỏ hàng, phần tính năng và ảnh bìa video hướng dẫn. Xuất lại riêng clip: `python scripts/prepare-sc-tech-media.py --videos-only --force --video xe-day-du`.
 - **In 3D (bảng tên, giá đỡ điện thoại):** ảnh trong `assets/img/in-3d/`, video trong `assets/video/in-3d/`, xuất từ `source image and video/In 3D/` bằng `python scripts/prepare-in-3d-media.py` (thêm `--force` để xuất lại). Ảnh chụp điện thoại dùng nguyên khung, không chỉnh màu; script xoay đúng chiều và xuất WebP 1080/640/324px, không kèm thông tin máy ảnh, vị trí chụp. Trang web tự cắt ô nhỏ theo `focus`, bấm vào xem ảnh đầy đủ. Video bảng tên chỉ cắt đầu đuôi; video giá đỡ cắt lại từ bản CapCut của shop: bỏ hiệu ứng lấp lánh, chớp sáng, làm mờ và đoạn màn hình máy tính, ghép các cảnh thật theo thứ tự máy in → vừa in xong → tên khắc → mở giá → dựng điện thoại → 3 màu. Bỏ tiếng, giữ màu quay. Ảnh nào dùng, ảnh nào bỏ và đoạn cắt ghi ở đầu script.
+- **Sản phẩm In 3D khác (cây thông, ma cute, tuần lộc, bánh bao, heo, clicker cute) và ảnh mới của bảng tên, giá đỡ:** xuất từ `source image and video/In 3D/Sản Phẩm/` bằng `python scripts/prepare-in-3d-products-media.py` (thêm `--force` để xuất lại) vào `assets/img/in-3d/<sản phẩm>/` và `assets/video/in-3d/`. Ảnh shop đã chỉnh sẵn nên dùng nguyên: không cắt, không chỉnh màu, chỉ xoay đúng chiều và xuất WebP 1080/640/324px, không kèm thông tin máy ảnh. Video giữ màu và tiếng (tiếng "tách" của clicker), chỉ cắt 2 đoạn: phần mở đầu chia đôi màn hình của video bấm cây thông, phần cuối quay bàn làm việc của video tuần lộc. Ảnh, video nào không dùng và lý do ghi ở đầu script.
 - **Ảnh, video đăng Shopee / TikTok Shop (bảng tên, giá đỡ, cây thông Noel clicker):** `python scripts/prepare-in-3d-shop-media.py` (thêm `--force` để xuất lại) ghi vào `source image and video/In 3D/Shopee TikTok/<sản phẩm>/`, không lên web. Ảnh vuông 1:1, đánh số theo thứ tự tải lên (01 là ảnh bìa), cắt theo bề ngang ảnh gốc, không phóng to, không chỉnh màu, lưu JPEG chất lượng cao nhất dưới 2 MB, bỏ thông tin máy ảnh. Ảnh ngang quá rộng (6 cây thông xếp hàng) để nguyên khung trên nền mờ của chính ảnh đó. Ảnh phân loại màu giá đỡ được tô lại từ một ảnh thật theo bảng màu web. Cây thông hồng chụp trên đế đen nhưng bán đế đồng, nên đế được tô lại theo đế đồng thật của cây khác. Video giữ nguyên, chỉ nén lại cho dưới 30 MB. Ảnh nào dùng và vị trí cắt ghi ở đầu script.
 - **Ảnh hero trang chủ:** `assets/img/xe-toan-canh-hero.webp` (và bản `-640`), hậu kỳ từ ảnh AI gốc `source image and video/Hero/xe-toan-canh-goc.jpg`: xoá watermark, phóng 2×, làm nét, nền tối dần về màu nền trang để vòng sáng xanh không bị che. Giữ đúng tỷ lệ 1024:697 vì vị trí hotspot trong CSS đo theo ảnh này. Xuất lại: `python scripts/prepare-hero-image.py`.
 - **Ảnh/video gốc:** giữ trong `source image and video/`; thư mục này được bỏ qua bởi Git và GitHub Pages. Chỉ upload bản tối ưu trong `assets/`. Thư mục `scripts/`, `tmp/` và báo cáo media cũng không đưa lên hosting.
@@ -137,14 +143,15 @@ Tên miền **smartcartech.vn** đã được ghi sẵn trong: `og:image` (7 fil
 
 Form **Gửi yêu cầu tư vấn** ở Trang chủ cũng làm như vậy, lưu vào trang **Tư vấn**.
 
-Trang **In 3D** (`in-3d.html`) có 3 form, đều lưu vào trang tính **In 3D** (script tự tạo trang tính này). Mã đơn dạng `#IN261011-4821`:
+Đơn In 3D có 4 loại, đều lưu vào trang tính **In 3D** (script tự tạo trang tính này). Mã đơn dạng `#IN261011-4821`:
 
-- **Đặt bảng tên:** khách chọn 1 tầng (tối đa 19 ký tự) hoặc 2 tầng (tối đa 24 ký tự cả hai dòng), gõ chữ, chọn kiểu chữ, icon trước và sau tên (mỗi icon tính 1 ký tự), màu thân, chữ, icon (tối đa 4 màu), rồi điền tên, số điện thoại, địa chỉ. Cột **Nội dung** ghi đủ chữ in, kiểu bảng, font, icon, màu để shop làm file in.
-- **Đặt giá đỡ điện thoại:** tên cần khắc (in hoa, tối đa 11 ký tự) và màu.
-- Script kiểm tra lại từng lựa chọn và tính lại giá theo `print3d` trong `products.json`; chọn quá 4 màu hoặc quá số ký tự thì đơn bị bỏ. Sản phẩm chưa có giá thì cột **Kiểm tra** nhắc báo giá khi gọi xác nhận.
-- **In theo file:** khách mô tả món cần in, dán link file (nếu có). File, ảnh trên máy khách gửi qua Zalo kèm mã yêu cầu.
+- **Sản phẩm in sẵn** (cây thông, ma cute…): ở trang chi tiết (`san-pham-in-3d.html?sp=…`) khách chọn đủ các lựa chọn (màu, mẫu…) và số lượng, bấm **Đặt hàng**, điền tên, số điện thoại, địa chỉ trong khung đặt hàng. Cột **Loại** ghi tên sản phẩm (lựa chọn có giá riêng thì thêm tên lựa chọn, VD "Ma cute in 3D – Combo 6 em"), **Nội dung** ghi các lựa chọn, VD "Mẫu: Ma selfie", "Màu: Hồng". Combo 6 em: khách ghi 6 em mình chọn vào ô ghi chú, không ghi thì shop giao 6 em bất kỳ.
+- **Đặt bảng tên** (phần tự thiết kế ở trang chi tiết của bảng tên): khách chọn 1 tầng (tối đa 19 ký tự) hoặc 2 tầng (tối đa 24 ký tự cả hai dòng), gõ chữ, chọn kiểu chữ, icon trước và sau tên (mỗi icon tính 1 ký tự), màu thân, chữ, icon (tối đa 4 màu), rồi điền tên, số điện thoại, địa chỉ. Cột **Nội dung** ghi đủ chữ in, kiểu bảng, font, icon, màu để shop làm file in.
+- **Đặt giá đỡ điện thoại** (trang chi tiết của giá đỡ): tên cần khắc (in hoa, tối đa 11 ký tự) và màu (các màu trong `print3d.stand.colors`).
+- Script kiểm tra lại từng lựa chọn và tính lại giá theo `print3d` trong `products.json` (sản phẩm in sẵn: theo `print3d.products`, lựa chọn đã bỏ khỏi web thì đơn bị bỏ); chọn quá 4 màu hoặc quá số ký tự thì đơn bị bỏ. Sản phẩm chưa có giá thì cột **Kiểm tra** nhắc báo giá khi gọi xác nhận.
+- **In theo file** (form cuối trang `in-3d.html`): khách mô tả món cần in, dán link file (nếu có). File, ảnh trên máy khách gửi qua Zalo kèm mã yêu cầu.
 - Cột **Trạng thái** có ô chọn: Mới → Đã liên hệ → Đã chốt → Đang in → Đã giao (hoặc Huỷ). Shop gọi hoặc nhắn Zalo cho khách để chốt giá, cách thanh toán và giao hàng.
-- Phần In 3D cần bản `google-apps-script.gs` mới: dán vào Apps Script, chạy **Kiểm tra cài đặt…**, rồi **triển khai phiên bản mới** (mục 5, *Sửa script sau này*) **trước khi** đưa web lên. Web lên trước thì form In 3D báo "chưa gửi được".
+- Phần In 3D cần bản `google-apps-script.gs` mới: dán vào Apps Script, chạy **Kiểm tra cài đặt…**, rồi **triển khai phiên bản mới** (mục 5, *Sửa script sau này*) **trước khi** đưa web lên. Web lên trước thì form In 3D báo "chưa gửi được". Đơn sản phẩm in sẵn cần bản script từ v01.00.33 (có `productRow_`): script cũ vẫn nhận đơn bảng tên, giá đỡ, nhưng báo "chưa gửi được" với đơn sản phẩm in sẵn, khách chỉ gửi được qua Zalo.
 
 - **Gửi không được** (mất mạng, script lỗi, gửi quá nhiều lần trong thời gian ngắn…): web báo lý do ngay dưới nút để khách bấm gửi lại. Thông tin khách điền sai (VD số điện thoại thiếu số) thì web báo đỏ ngay dưới ô đó và không gửi đi. Khách cũng có thể bấm **Gửi qua Zalo**: web tự sao chép nội dung, khách dán vào Zalo rồi gửi cho shop. Lần gửi lại vẫn dùng mã đơn cũ, nên nếu Sheet có 2 dòng cùng mã đơn thì đó là đơn bị gửi trùng.
 - **Bắt buộc có `site.order_endpoint`** trong `products.json`. Nếu để trống, web không lưu được đơn nào và khách chỉ gửi được qua Zalo.
@@ -242,7 +249,7 @@ Mở `smartcartech.vn/quan-tri.html`, đăng nhập, rồi xem và sửa dữ li
   - Ghi chú của từng trang gom ở nút *Lưu ý* cạnh tên trang.
 - Bấm số dòng hoặc một ô: cả dòng mở ở khung bên phải. Sửa rồi bấm **Lưu thay đổi**.
   - Ô thả xuống (VD *Trạng thái* ở trang In 3D) và ô tích (VD *Khoá* ở trang Mã tải code) hiện đúng như trên Sheet.
-  - *Nền tảng* ở trang Đơn hàng chọn trong ô thả xuống: Shopee, Tiktok (`ORDER_PLATFORMS` trong script). *Loại* ở trang In 3D cũng vậy: bảng tên, giá đỡ, in theo file. Ô nào đã có ô thả xuống riêng trên Sheet thì dùng danh sách của Sheet.
+  - *Nền tảng* ở trang Đơn hàng chọn trong ô thả xuống: Shopee, Tiktok (`ORDER_PLATFORMS` trong script). *Loại* ở trang In 3D cũng vậy: bảng tên, giá đỡ, các sản phẩm in sẵn (theo `products.json`), in theo file. Ô nào đã có ô thả xuống riêng trên Sheet thì dùng danh sách của Sheet.
   - *Sản phẩm* ở trang Đơn hàng: chọn một sản phẩm đang bán trên web (đọc từ `products.json`) và số lượng (ô *SL*). Ô được ghi đúng như đơn web, VD "SC Tech Pro – Bộ đầy đủ linh kiện × 2". Chữ cũ gõ tay (VD đơn gộp từ Excel) được giữ nguyên, hiện là "(ngoài danh sách)". Đơn nhiều sản phẩm khác nhau thì sửa ô đó trên Google Sheet, mỗi sản phẩm một dòng trong ô như đơn web.
   - Trang **Task Tracking**: cột *Deadline* chọn ngày trên lịch, ghi giống các ô đang có trong cột (VD "Nov132026"; cột toàn ngày thật thì ghi ngày thật). Cột *Status* chọn Waiting hoặc Done, dòng mới chọn sẵn Waiting. Lưu xong, ô Status được tô màu giống các ô Waiting (cam nhạt), Done (xanh lá) đã tô trong cột; cột chưa có ô nào tô thì dùng cam nhạt, xanh lá mặc định. Các dòng **tự xếp theo Deadline**: hạn xa nhất ở trên cùng, cùng ngày giữ thứ tự cũ, dòng chưa có hạn hoặc ghi chữ (VD "TBD") ở dưới cùng. Thêm, sửa dòng trên trang quản trị là xếp lại ngay (trang báo dòng vừa sửa chuyển tới dòng nào); dòng gõ trên Google Sheet được xếp lần tới trang quản trị mở trang này. Màu ô, ghi chú đi theo dòng. Trang có ô gộp nhiều dòng thì Google không xếp được: để nguyên thứ tự. Muốn thêm cột chọn ngày, lựa chọn hay màu khác: sửa `ADMIN_SHOP_RULES` trong script (cột tìm theo tên ở dòng tiêu đề). Bỏ tự xếp: xoá dòng `sortBy`.
   - Ô script tự tính, tự ghi chỉ xem, có dòng nhỏ ghi lý do (xem *Dữ liệu được giữ an toàn*).
@@ -374,10 +381,10 @@ Nhật ký quản trị và trang Hoa hồng seller chỉ admin xem được. Tr
 
 **Chi phí sản phẩm (trang Chi Phí):**
 
-- Trang tính **Chi Phí** do script tạo khi chạy *Kiểm tra cài đặt* (hoặc khi admin mở trang này trên trang quản trị): mỗi sản phẩm trên web một dòng (các bộ xe, bảng tên 1 tầng, 2 tầng, giá đỡ), như trang Hoa hồng seller. Admin điền cột *Chi phí mỗi sản phẩm (₫)*, VD 450.000. Sản phẩm mới trên web tự có dòng (để trống).
+- Trang tính **Chi Phí** do script tạo khi chạy *Kiểm tra cài đặt* (hoặc khi admin mở trang này trên trang quản trị): mỗi sản phẩm trên web một dòng (các bộ xe, bảng tên 1 tầng, 2 tầng, giá đỡ, các sản phẩm in 3D khác; lựa chọn có giá riêng như Combo 6 em ma cute là một dòng riêng), như trang Hoa hồng seller. Admin điền cột *Chi phí mỗi sản phẩm (₫)*, VD 450.000. Sản phẩm mới trên web tự có dòng (để trống).
 - **Đơn mới** (khách đặt trên web, seller, manager lên đơn, dòng thêm trên trang quản trị, dòng gõ trên Google Sheet): cột **Chi phí** tự ghi = chi phí mỗi sản phẩm × số lượng; đơn nhiều sản phẩm thì cộng lại. Có Doanh thu sau điều chỉnh thì **Lợi nhuận** tự tính như trước. Ô tự ghi có ghi chú "Tự điền theo trang "Chi Phí" lúc …".
   - Trang Đơn hàng: số lượng đọc ở cột Sản phẩm, dạng "SC Tech Pro – Bộ đầy đủ linh kiện × 2" (như đơn web và ô Sản phẩm + SL trên trang quản trị); dòng không có "× số" là 1 cái.
-  - Trang In 3D: bảng tên theo kiểu bảng (dòng "Kiểu: 1 tầng" ở cột Nội dung), giá đỡ, nhân cột Số lượng. Yêu cầu in theo file chưa có sản phẩm cố định: admin tự ghi chi phí.
+  - Trang In 3D: bảng tên theo kiểu bảng (dòng "Kiểu: 1 tầng" ở cột Nội dung), giá đỡ, sản phẩm in sẵn theo cột Loại (VD "Ma cute in 3D – Combo 6 em"), nhân cột Số lượng. Yêu cầu in theo file chưa có sản phẩm cố định: admin tự ghi chi phí.
   - Sản phẩm chưa có chi phí ở trang Chi Phí (hay tên gõ tay không có ở đó): ô Chi phí của đơn để trống cho admin ghi, không ghi một phần. *Kiểm tra cài đặt* báo còn bao nhiêu sản phẩm chưa có chi phí.
 - **Sửa chi phí ở trang Chi Phí** (trên trang quản trị hay Google Sheet): đơn tiếp theo dùng số mới ngay, không cần triển khai lại. Đơn đã có giữ nguyên chi phí đã ghi.
 - **Sửa sản phẩm, số lượng của một đơn** mà ô Chi phí do script ghi: chi phí tính lại theo trang Chi Phí lúc sửa. Ô Chi phí admin đã gõ tay thì giữ nguyên, không bao giờ bị tính lại.
@@ -391,7 +398,7 @@ Nhật ký quản trị và trang Hoa hồng seller chỉ admin xem được. Tr
 
 **Hoa hồng seller:**
 
-- % hoa hồng ở trang tính **Hoa hồng seller** (script tạo, chỉ admin xem): mỗi sản phẩm trên web một dòng (các bộ xe, bảng tên 1 tầng, 2 tầng, giá đỡ), admin điền cột *% hoa hồng seller*, VD "10%" (gõ 10 cũng được: script ghi lại thành 10%), chung cho mọi seller và cho manager khi manager tự lên đơn. Sản phẩm mới trên web tự có dòng (để trống) khi mở trang này hoặc chạy *Kiểm tra cài đặt*.
+- % hoa hồng ở trang tính **Hoa hồng seller** (script tạo, chỉ admin xem): mỗi sản phẩm trên web một dòng (các bộ xe, bảng tên 1 tầng, 2 tầng, giá đỡ, các sản phẩm in 3D khác, Combo 6 em ma cute riêng một dòng), admin điền cột *% hoa hồng seller*, VD "10%" (gõ 10 cũng được: script ghi lại thành 10%), chung cho mọi seller và cho manager khi manager tự lên đơn. Sản phẩm mới trên web tự có dòng (để trống) khi mở trang này hoặc chạy *Kiểm tra cài đặt*.
 - Bản trước ghi số tiền mỗi sản phẩm: cột được đổi tên thành *% hoa hồng seller*, số tiền cũ giữ nguyên nhưng không dùng. *Kiểm tra cài đặt* báo còn bao nhiêu ô cần sửa thành %.
 - Đơn seller (hay manager) lên: % của sản phẩm ghi vào cột **% hoa hồng** của đơn (đơn nhiều sản phẩm: % chung theo tỷ trọng giá bán × số lượng, tới 0,01%). **Hoa hồng (₫) = % hoa hồng × Doanh thu sau điều chỉnh** của đơn, tự tính khi đơn có doanh thu. Sản phẩm chưa có %, hay đơn in theo file (chưa có giá), thì ô % để trống: admin ghi vào đơn.
 - Đổi % ở trang Hoa hồng seller chỉ áp dụng cho đơn mới; đơn đã có thì sửa ở cột % hoa hồng của đơn đó. Đơn seller của bản trước (đã ghi số tiền hoa hồng) giữ số tiền đó.
@@ -429,7 +436,7 @@ Tính lại Tổng quan khá lâu, nên trang quản trị dùng lại số li�
 
 **Cách tính:**
 
-- Số đơn: trang Đơn hàng theo cột **Nền tảng** (ô trống mà mã đơn dạng `SC…` là đơn web; tên khác Website, Shopee, TikTok vào nhóm Khác), cộng đơn In 3D đặt trên web (bảng tên, giá đỡ; không tính đơn *Huỷ*). Yêu cầu in theo file là yêu cầu báo giá, đếm riêng. Đơn chưa có *Thời gian* không được tính, cuối trang có ghi số đơn đó.
+- Số đơn: trang Đơn hàng theo cột **Nền tảng** (ô trống mà mã đơn dạng `SC…` là đơn web; tên khác Website, Shopee, TikTok vào nhóm Khác), cộng đơn In 3D đặt trên web (bảng tên, giá đỡ, sản phẩm in sẵn; không tính đơn *Huỷ*). Yêu cầu in theo file là yêu cầu báo giá, đếm riêng. Đơn chưa có *Thời gian* không được tính, cuối trang có ghi số đơn đó.
 - Doanh thu: cột **Doanh thu sau điều chỉnh**; đơn chưa điền thì lấy **Tổng (₫)**. Lợi nhuận: cột **Lợi nhuận**, chỉ có ở đơn đã điền đủ Doanh thu và Chi phí; % lợi nhuận tính trên các đơn đó. Muốn số đúng thì điền Doanh thu sau điều chỉnh và Chi phí cho mọi đơn (Chi phí của đơn mới tự ghi theo trang Chi Phí).
 - Khách truy cập: số trình duyệt ghé web, mỗi trình duyệt tính 1 lần trong ngày, trong tháng, trong năm. Tỷ lệ đặt hàng: đơn đặt trên web (bộ xe + In 3D) từ ngày bắt đầu đếm, chia cho khách truy cập.
 
