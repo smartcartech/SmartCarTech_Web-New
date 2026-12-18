@@ -91,13 +91,33 @@
         <h1 class="print-hero__title" id="print-title">Đồ in 3D <span class="accent">của shop</span></h1>
         <p class="lead print-hero__lead">Đồ chơi clicker, quà Noel, ma cute, bảng tên và giá đỡ điện thoại in tên riêng. Bấm vào sản phẩm để xem ảnh, video, chọn mẫu, màu và đặt hàng. Có file 3D thì gửi để shop in giúp. Giao hàng toàn quốc.</p>
       </div>
+      <div class="print-anim print-hero__anim" data-print-anim aria-hidden="true"></div>
     </section>
 
     <!-- ============ SẢN PHẨM ============ -->
     <!-- Thẻ sản phẩm lấy từ products.json → print3d.products; bấm vào thẻ mở san-pham-in-3d.html?sp=… -->
     <section class="section container shop-section" id="san-pham" aria-labelledby="shop-title">
       <h2 class="sr-only" id="shop-title">Sản phẩm in 3D</h2>
+      <!-- Ô tìm: lọc thẻ ngay khi gõ (assets/js/print3d.js), không đổi địa chỉ trang -->
+      <form class="shop-search" role="search" data-shop-search>
+        <label class="sr-only" for="shop-q">Tìm sản phẩm in 3D</label>
+        <svg class="icon shop-search__icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-search"></use></svg>
+        <input class="shop-search__input" id="shop-q" name="q" type="search" maxlength="60" autocomplete="off" enterkeyhint="search"
+               placeholder="Tìm: móc khóa, clicker, Noel…">
+        <button type="button" class="shop-search__clear" data-search-clear hidden aria-label="Xoá từ khoá">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-close"></use></svg>
+        </button>
+      </form>
+      <p class="shop-search__status" data-search-status role="status"></p>
       <ul class="shop-grid" role="list" data-print-products></ul>
+      <div class="card shop-empty" data-search-empty hidden>
+        <p class="shop-empty__title">Chưa có sản phẩm nào khớp “<span data-search-term></span>”</p>
+        <p class="shop-empty__text">Thử từ khác, hoặc gửi file, ảnh mẫu để shop in theo yêu cầu.</p>
+        <div class="shop-empty__actions">
+          <a class="btn btn--primary" href="#in-theo-file">Gửi yêu cầu in theo file</a>
+          <button type="button" class="btn btn--outline" data-search-reset>Xem tất cả sản phẩm</button>
+        </div>
+      </div>
     </section>
 
     <!-- ============ IN THEO FILE ============ -->

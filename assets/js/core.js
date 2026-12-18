@@ -48,7 +48,8 @@ let dataPromise = null;
 
 export function loadData() {
   if (!dataPromise) {
-    dataPromise = fetch(DATA_URL, { cache: 'no-cache' })
+    // Trang chi tiết In 3D bắt đầu tải products.json ngay trong <head> (window.SCT_DATA) để ảnh chính hiện sớm: dùng lại
+    dataPromise = window.SCT_DATA || fetch(DATA_URL, { cache: 'no-cache' })
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
@@ -752,9 +753,27 @@ function countVisit(site) {
  * Boot a page: load data, wire the header/footer/cart, then run the page init.
  * @param {(data: object) => void} pageInit
  */
+/* ---------- Hình động máy in 3D (trang chủ, in-3d.html): tải assets/js/print-anim.js khi khung sắp hiện ---------- */
+function initPrintAnims() {
+  const els = $$('[data-print-anim]');
+  if (!els.length) return;
+  const load = (el) => import('./print-anim.js').then((m) => m.initPrintAnim(el)).catch(() => { /* chỉ để trang trí */ });
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(load);
+    return;
+  }
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    load(e.target);
+  }), { rootMargin: '200px 0px' });
+  els.forEach((el) => io.observe(el));
+}
+
 export async function boot(pageInit) {
   initMenu();
   initNavDrops();
+  initPrintAnims();
   $$('[data-cart-open]').forEach((b) => b.addEventListener('click', openCart));
   updateBadge();
   window.addEventListener('cart:change', () => { updateBadge(); renderDrawer(); });

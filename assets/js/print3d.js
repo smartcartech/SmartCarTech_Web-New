@@ -1,6 +1,8 @@
 /* SmartCarTech — Trang In 3D (in-3d.html): tổng quan các sản phẩm in 3D
    - Lưới thẻ sản phẩm như trang danh sách trên sàn (products.json → print3d.products). Bấm vào thẻ mở trang chi tiết
      san-pham-in-3d.html?sp=<id> (assets/js/print3d-product.js) để xem ảnh, video, chọn mẫu, màu và đặt hàng.
+   - Ô tìm trên lưới: gõ tới đâu lọc thẻ tới đó, có dấu hay không dấu đều được.
+   - Hình động máy in 3D ở đầu trang: assets/js/print-anim.js (core.js tự tải).
    - In theo file: form báo giá; file, ảnh trên máy khách gửi qua Zalo kèm mã yêu cầu.
    - Cách đặt in, hỏi đáp.
    Đơn, yêu cầu lưu vào trang tính "In 3D" (google-apps-script.gs, type "in-3d"); giỏ hàng bộ xe không dùng ở đây.
@@ -14,6 +16,92 @@ import { printProducts, productCard, productUrl } from './print3d-shop.js';
 // Link cũ in-3d.html#bang-ten, #gia-do: phần thiết kế bảng tên, giá đỡ nay ở trang chi tiết của sản phẩm đó
 const MOVED = { 'bang-ten': 'nameplate', 'gia-do': 'stand' };
 
+/* ---------- Ô tìm sản phẩm ---------- */
+const TONES = /[\u0300\u0301\u0303\u0309\u0323]/g; // dấu huyền, sắc, ngã, hỏi, nặng
+/**
+ * Một từ, ba cách so: `bare` bỏ hết dấu ("đèn" → "den"); `letters` còn â ê ô ơ ư ă đ, bỏ dấu thanh; `tone` dấu thanh.
+ * Tách dấu thanh riêng để "khoá" và "khóa" (đặt dấu khác chỗ) vẫn là một từ.
+ */
+function wordInfo(w) {
+  const d = w.normalize('NFD');
+  return {
+    tone: (d.match(TONES) || [''])[0],
+    letters: d.replace(TONES, '').normalize('NFC'),
+    bare: d.replace(/\p{M}/gu, '').replace(/đ/g, 'd'),
+  };
+}
+const wordsOf = (s) => [...new Set(String(s ?? '').toLocaleLowerCase('vi').normalize('NFC').split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean))].map(wordInfo);
+
+/**
+ * Từ khoá t có khớp từ w: gõ không dấu thì so không dấu ("moc khoa" ra "móc khóa"); gõ có dấu thì so cả dấu ("đèn" không
+ * ra màu "đen"). `whole`: trùng nguyên từ; không thì chỉ cần w bắt đầu bằng t ("cli" → clicker).
+ */
+function fits(t, w, whole) {
+  const same = (a, b) => (whole ? a === b : a.startsWith(b));
+  return same(w.bare, t.bare) && (!t.tone || t.tone === w.tone) && (t.letters === t.bare || same(w.letters, t.letters));
+}
+
+/** Các từ để tìm một sản phẩm: tên, mô tả ngắn, nhãn, giới thiệu, thông số, các lựa chọn (màu, mẫu…), tiêu đề Google. */
+function searchWords(p) {
+  const opts = (p.options || []).flatMap((g) => [g?.name, ...(g?.values || []).map((v) => v?.name)]);
+  const specs = (p.specs || []).map((x) => x?.value);
+  return wordsOf([p.name, p.summary, p.badge, p.intro, p.seo?.title, p.seo?.description, ...opts, ...specs].join(' '));
+}
+
+/**
+ * Thẻ nào khớp từ khoá: phải có đủ mọi từ đã gõ. Từ đã gõ trùng nguyên một từ của sản phẩm nào đó thì chỉ lấy các sản
+ * phẩm có nguyên từ đó: gõ "ma" ra ma cute, không ra mọi sản phẩm có chữ "màu".
+ */
+function matchCards(query, items) {
+  const tokens = wordsOf(query);
+  const whole = tokens.map((t) => items.some((it) => it.words.some((w) => fits(t, w, true))));
+  return items.map((it) => tokens.every((t, i) => it.words.some((w) => fits(t, w, true) || (!whole[i] && fits(t, w, false)))));
+}
+
+/** Gõ tới đâu lọc tới đó; không khớp thẻ nào thì gợi ý gửi yêu cầu in theo file. Địa chỉ trang không đổi. */
+function initSearch(items) {
+  const form = $('[data-shop-search]');
+  if (!form) return;
+  const input = $('input', form);
+  const clear = $('[data-search-clear]', form);
+  const status = $('[data-search-status]');
+  const empty = $('[data-search-empty]');
+
+  function apply() {
+    const q = input.value.trim().replace(/\s+/g, ' ');
+    const hits = matchCards(q, items);
+    items.forEach((it, i) => { it.li.hidden = !hits[i]; });
+    const n = hits.filter(Boolean).length;
+    clear.hidden = !input.value;
+    empty.hidden = !q || n > 0;
+    $('[data-search-term]', empty).textContent = q;
+    status.textContent = !q ? '' : n ? `${n} kết quả cho “${q}”` : `Không có sản phẩm nào khớp “${q}”`;
+    status.classList.toggle('sr-only', !q || !n); // không khớp: khung gợi ý bên dưới đã ghi rõ
+  }
+  function reset() {
+    input.value = '';
+    apply();
+    input.focus();
+  }
+
+  input.addEventListener('input', apply);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && input.value) {
+      e.preventDefault();
+      e.stopPropagation();
+      reset();
+    }
+  });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    apply();
+    input.blur(); // điện thoại: gõ xong bấm Tìm thì ẩn bàn phím để xem kết quả
+  });
+  clear.addEventListener('click', reset);
+  $('[data-search-reset]', empty).addEventListener('click', reset);
+  if (input.value) apply(); // trình duyệt giữ lại chữ đã gõ khi quay lại trang
+}
+
 /* ---------- Lưới sản phẩm ---------- */
 function initProducts(p3, list) {
   const cards = list.map((p) => productCard(p));
@@ -24,6 +112,13 @@ function initProducts(p3, list) {
   }
   $('[data-print-products]').innerHTML = cards.join('');
   $('#san-pham').hidden = !cards.length;
+  const lis = [...$('[data-print-products]').children];
+  const items = list.map((p, i) => ({ li: lis[i], words: searchWords(p) }));
+  if (custom?.name) {
+    const words = [custom.name, custom.summary, ...(custom.materials || []), 'in theo yêu cầu, file 3D, ảnh mẫu, báo giá'];
+    items.push({ li: lis[list.length], words: wordsOf(words.join(' ')) });
+  }
+  initSearch(items);
   setJsonLd('ld-print-list', {
     '@context': 'https://schema.org',
     '@type': 'ItemList',

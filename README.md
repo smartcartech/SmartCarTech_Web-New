@@ -23,6 +23,7 @@ _config.yml           Danh sách file GitHub Pages không đưa lên web
 assets/css/style.css  Toàn bộ giao diện (màu, font, khoảng cách ở đầu file)
 assets/js/core.js     Phần dùng chung: tải dữ liệu, giỏ hàng, menu, gửi đơn lên Google Sheet
 assets/js/*.js        Mã riêng của từng trang
+assets/js/print-anim.js  Hình động máy in 3D in từng lớp (thẻ In 3D ở Trang chủ, đầu trang In 3D)
 assets/img/           Ảnh WebP, icon (icons.svg), favicon, ảnh chia sẻ (og-image.jpg)
                       Logo: logo-smartcartech-nen-toi.webp (header/footer, viền trắng cho nền tối)
                             logo-smartcartech.png (màu gốc, cho nền sáng — Google dùng file này)
@@ -89,6 +90,7 @@ Tên miền **smartcartech.vn** đã được ghi sẵn trong: `og:image` (8 fil
 | Code mẫu .zip (chỉ người mua tải được) | `guide.code[].zip`: tên file .zip trong thư mục Google Drive riêng tư — xem mục 5. `guide.code[].icon`: hình minh họa, VD `sensor`, `phone`, `wheels` (bỏ trống thì dùng `code`). `guide.github`: để trống thì ẩn nút GitHub |
 | Nội dung chính sách bảo hành, vận chuyển & đổi trả | Sửa trực tiếp trong `chinh-sach.html` (không nằm trong `products.json`) |
 | Menu đầu trang | Sửa trực tiếp trong cả 8 file HTML: `<nav class="main-nav">` (máy tính) và `<nav class="mobile-nav">` (điện thoại). Mục **Sản phẩm** bấm vào hiện 2 lựa chọn: *Sản phẩm xe lập trình* (`san-pham.html`) và *Sản phẩm in 3D* (`in-3d.html`). Đừng đổi tên file, địa chỉ các trang: mã QR đã in dẫn tới đó |
+| Hai thẻ *Xe lập trình*, *Sản phẩm in 3D* ngay dưới phần đầu Trang chủ | Sửa trực tiếp trong `index.html`, phần `<section class="routes">`. Thẻ xe dẫn tới `san-pham.html`, thẻ in 3D dẫn tới `in-3d.html`; khung hình động trong thẻ in 3D là `<span class="print-anim" data-print-anim>` |
 | Nội dung chính sách bảo mật thông tin | Sửa trực tiếp trong `chinh-sach-bao-mat.html`. Sửa nội dung thì đổi cả ngày *Cập nhật* ở đầu trang. Thêm công cụ theo dõi (Google Analytics, Facebook Pixel…) thì phải sửa mục "Trên trình duyệt của bạn" |
 | App: tên, kết nối, link cửa hàng, mã QR | `guide.app` |
 | Ảnh chụp màn hình app (khung điện thoại nằm ngang) | `guide.app.screens` — mỗi ảnh có `label` (tên nút chuyển), `src`, `alt`. Mặc định hiện ảnh cuối cùng |
@@ -97,6 +99,7 @@ Tên miền **smartcartech.vn** đã được ghi sẵn trong: `og:image` (8 fil
 | Bảng thông số & so sánh | `specs` — mỗi dòng có `label`, `pro`, `std`. Hàng nào `pro` khác `std` sẽ tự được đánh dấu vạch xanh |
 | Câu hỏi thường gặp | `faq` |
 | **Trang In 3D:** các sản phẩm (thẻ ở trang In 3D, trang chi tiết) | `print3d.products` — mỗi sản phẩm: `id` (nằm trong link `san-pham-in-3d.html?sp=<id>` và trong mã sản phẩm ở trang Chi Phí, Hoa hồng seller: đã bán thì đừng đổi), `name`, `price` (VD `35000`), `badge` (nhãn trên ảnh, VD "Noel"), `summary` (dòng dưới tên), `shopee` (link sàn; trống thì ẩn nút), `media` (như dòng *Ảnh, video thực tế*), `intro`, `details` (mỗi mục `title`, `items`), `specs` (`label`, `value`), `seo`. Thứ tự trong danh sách là thứ tự thẻ trên trang In 3D |
+| Ô tìm kiếm ở trang In 3D | Không cần sửa. Ô tự tìm trong tên, dòng dưới tên (`summary`), nhãn (`badge`), `intro`, tên các lựa chọn (màu, mẫu…), thông số (`specs`) và `seo` của từng sản phẩm, và trong thẻ *In theo file*. Muốn khách gõ một từ (VD "quà tặng") là ra sản phẩm thì thêm từ đó vào `summary`, `intro` hoặc `seo.description` của sản phẩm |
 | Lựa chọn của sản phẩm (màu, mẫu…) | `print3d.products[].options` — mỗi nhóm có `id`, `name` (VD "Màu", "Mẫu"), `values`. Mỗi lựa chọn: `id`, `name`, `hex` (chấm màu trên nút) hoặc `image` (ảnh nhỏ trên nút; khách bấm thì khung ảnh lớn hiện ảnh này), `price` (giá riêng, VD Combo 6 em `125000`), `skip` (ẩn nhóm khác, VD combo không chọn màu: `["mau"]`), `hint` (dòng nhắc dưới nút và trong khung đặt hàng). Khách phải chọn đủ mỗi nhóm một lựa chọn; chưa chọn lựa chọn có giá riêng thì web hiện khoảng giá |
 | Bảng tên, giá đỡ trong danh sách sản phẩm | Dòng có `maker` (`"nameplate"`, `"stand"`) chỉ ghi `id`, `badge`, `intro`, `details`, `specs`, `seo`; tên, giá, ảnh lấy ở `print3d.nameplate`, `print3d.stand`. Trang chi tiết của 2 sản phẩm này có phần tự thiết kế thay cho nút Đặt hàng |
 | Bảng màu nhựa | `print3d.colors` — `id`, `name`, `hex` (màu gần giống cuộn nhựa). Bảng tên và giá đỡ dùng chung bảng màu này. Bỏ màu hết nhựa: xoá dòng đó, nhớ đổi các chỗ đang dùng `id` của nó |
@@ -516,4 +519,15 @@ Cột sau này mới thêm vào Customer Infor cũng theo quy tắc đó: cùng 
   - Trang Đặt hàng đặt `noindex` để không hiện trên Google. Trang quản trị đặt `noindex, nofollow` và không có trong `sitemap.xml`.
 - **Trang quản trị:** `quan-tri.html` có Content-Security-Policy, chỉ cho chạy script của chính web và chỉ gửi dữ liệu tới Google Apps Script. Trang không mở được khi bị trang khác nhúng vào khung. Mọi quyền đọc, ghi nằm ở script: không có mã phiên còn hạn thì script không trả dữ liệu, dù ai cũng mở được file HTML. Mã 2 bước theo chuẩn TOTP (RFC 6238: HMAC-SHA1, 6 số, 30 giây), cùng cách tính với Google Authenticator.
 - **Ảnh:** định dạng WebP, `loading="lazy"` (trừ ảnh đầu trang) và có `alt` đầy đủ.
+- **Trang chi tiết In 3D tải ảnh chính sớm:**
+  - Đoạn script nhỏ trong `<head>` của `san-pham-in-3d.html` tải `products.json` ngay khi trang mở, rồi báo trình duyệt tải trước ảnh lớn đầu tiên của sản phẩm, hoặc ảnh của lựa chọn có trong link (VD `&mau=…`). Ảnh không phải đợi các file JS chạy xong.
+  - `core.js` dùng lại dữ liệu này (`window.SCT_DATA`), nên `products.json` chỉ tải một lần.
+  - Đổi cách chọn ảnh đầu tiên trong `print3d-product.js` (`initGallery`, `initBuy`) thì sửa cả đoạn script này.
+- **Hình động in 3D** (`assets/js/print-anim.js`):
+  - Vẽ bằng canvas, không dùng ảnh hay thư viện ngoài. Máy in lần lượt in cây thông Noel, ma cute, bánh bao từ dưới lên, mỗi lớp 0,2 mm; góc khung ghi số lớp đang in, VD "LỚP 197/244 · 0.2 MM".
+  - File chỉ tải khi khung sắp lọt vào màn hình. Hình động dừng khi khung ra khỏi màn hình.
+  - Máy của khách bật *giảm chuyển động* thì chỉ hiện một hình đứng yên.
+- **Ô tìm kiếm trang In 3D:** lọc thẻ ngay khi gõ, không đổi địa chỉ trang.
+  - Gõ không dấu vẫn tìm được: "moc khoa" ra "móc khóa". Gõ có dấu thì dấu phải đúng: "đèn" không ra "đen".
+  - Không có thẻ nào khớp thì hiện khung gợi ý gửi file để shop in theo yêu cầu.
 - **Trình duyệt hỗ trợ:** Chrome, Edge, Safari, Firefox bản từ 2023 trở lên.

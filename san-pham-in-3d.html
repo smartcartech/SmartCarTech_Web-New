@@ -16,6 +16,52 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="SmartCarTech – xe robot tự lắp và dịch vụ in 3D theo yêu cầu">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script>
+    /* Tải sớm products.json và ảnh lớn đầu tiên của sản phẩm (?sp=…) ngay khi trang mở, song song với các file JS: ảnh chính
+       hiện sớm hơn. core.js (loadData) dùng lại window.SCT_DATA nên products.json chỉ tải một lần. Ảnh chọn như
+       print3d-product.js (initGallery, initBuy): ảnh của lựa chọn có sẵn trong link (?mau=…) nếu có, không thì ảnh đầu tiên.
+       Đổi cách chọn ảnh đầu tiên ở print3d-product.js thì sửa cả ở đây. */
+    (function () {
+      var q = new URLSearchParams(location.search);
+      window.SCT_DATA = fetch('products.json', { cache: 'no-cache' }).then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      });
+      window.SCT_DATA.then(function (data) {
+        var p3 = data.print3d || {};
+        var p = (p3.products || []).filter(function (x) { return x && x.id && x.id === q.get('sp'); })[0];
+        if (!p) return;
+        var media = ((p.maker ? (p3[p.maker] || {}).media : p.media) || []).filter(function (m) {
+          return m && (m.src || (m.video && m.poster));
+        });
+        var m = media[0];
+        if (!p.maker) {
+          (p.options || []).some(function (g) {
+            if (!g || !g.id || !g.name || !(g.values || []).length) return false;
+            var v = g.values.filter(function (x) { return x && x.id === q.get(g.id); })[0] || (g.values.length === 1 ? g.values[0] : null);
+            if (v && v.image && v.image.src) m = v.image;
+            return Boolean(v && v.image && v.image.src);
+          });
+        }
+        if (!m) return;
+        var link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'image';
+        link.setAttribute('fetchpriority', 'high');
+        link.setAttribute('data-early-img', '');
+        if (m.video) {
+          link.href = m.poster;
+        } else {
+          link.href = m.src;
+          if (m.src_small) {
+            link.setAttribute('imagesrcset', m.src_small + ' 640w, ' + m.src + ' ' + (Number(m.width) || 1080) + 'w');
+            link.setAttribute('imagesizes', '(min-width: 1024px) 50vw, 100vw');
+          }
+        }
+        document.head.appendChild(link);
+      }).catch(function () { /* core.js báo lỗi tải dữ liệu như thường */ });
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&display=swap">
