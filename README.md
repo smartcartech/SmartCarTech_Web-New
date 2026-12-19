@@ -23,7 +23,7 @@ _config.yml           Danh sách file GitHub Pages không đưa lên web
 assets/css/style.css  Toàn bộ giao diện (màu, font, khoảng cách ở đầu file)
 assets/js/core.js     Phần dùng chung: tải dữ liệu, giỏ hàng, menu, gửi đơn lên Google Sheet
 assets/js/*.js        Mã riêng của từng trang
-assets/js/print-anim.js  Hình động máy in 3D in từng lớp (thẻ In 3D ở Trang chủ, đầu trang In 3D)
+assets/js/print-anim.js  Hình động máy in 3D in từng lớp, 4 món (thẻ In 3D ở Trang chủ, đầu trang In 3D)
 assets/img/           Ảnh WebP, icon (icons.svg), favicon, ảnh chia sẻ (og-image.jpg)
                       Logo: logo-smartcartech-nen-toi.webp (header/footer, viền trắng cho nền tối)
                             logo-smartcartech.png (màu gốc, cho nền sáng — Google dùng file này)
@@ -524,7 +524,10 @@ Cột sau này mới thêm vào Customer Infor cũng theo quy tắc đó: cùng 
   - `core.js` dùng lại dữ liệu này (`window.SCT_DATA`), nên `products.json` chỉ tải một lần.
   - Đổi cách chọn ảnh đầu tiên trong `print3d-product.js` (`initGallery`, `initBuy`) thì sửa cả đoạn script này.
 - **Hình động in 3D** (`assets/js/print-anim.js`):
-  - Vẽ bằng canvas, không dùng ảnh hay thư viện ngoài. Máy in lần lượt in cây thông Noel, ma cute, bánh bao từ dưới lên, mỗi lớp 0,2 mm; góc khung ghi số lớp đang in, VD "LỚP 197/244 · 0.2 MM".
+  - Vẽ bằng canvas, không dùng ảnh hay thư viện ngoài. Máy in lần lượt in 4 món từ dưới lên, mỗi lớp 0,2 mm: cây thông Noel, ma cute, bảng tên (chữ "Bảo An"), bánh bao.
+  - Trước khi in đã thấy bản xem trước màu xanh, mờ của cả món. Vòng sáng đánh dấu lớp đang in, nhỏ dần theo phần còn phải in. In xong có vệt sáng lướt qua và vài đốm lấp lánh.
+  - Góc khung ghi tên món và thứ tự (VD "CÂY THÔNG NOEL · 1/4"), số lớp (VD "LỚP 197/244 · 0.2 MM"), độ cao và phần trăm (VD "Z 39.4 MM · 81%"). Khung hẹp dưới 300px thì ẩn tên món và dòng độ cao.
+  - Đổi chữ trên bảng tên: sửa `PLATE_TEXT` trong file. Chữ ngắn thì bảng to hơn trong khung. Tránh dấu nặng (VD "ạ"), vì phần dưới chân chữ bị đế che.
   - File chỉ tải khi khung sắp lọt vào màn hình. Hình động dừng khi khung ra khỏi màn hình.
   - Máy của khách bật *giảm chuyển động* thì chỉ hiện một hình đứng yên.
 - **Ô tìm kiếm trang In 3D:** lọc thẻ ngay khi gõ, không đổi địa chỉ trang.
